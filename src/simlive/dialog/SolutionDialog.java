@@ -206,9 +206,8 @@ public class SolutionDialog extends Composite {
 				
 				thread = new Thread(new Runnable() {			
 					public void run() {
+						SimLive.freezeGUI(true);
 						try {
-							SimLive.freezeGUI(true);
-							
 							Solution.resetLog();
 
 							if (model.settings.isReorderNodes) {
@@ -242,17 +241,19 @@ public class SolutionDialog extends Composite {
 									SimLive.initPost(solution);
 								}
 							}
-							
-							SimLive.shell.getDisplay().asyncExec(new Runnable() {
-								public void run() {
-									progressBar.setSelection(0);
-									SimLive.setResultLabel(resultComposite, false, false, false);
-									setTextToLog();
-								}
-							});
-							
-							SimLive.freezeGUI(false);
-						} catch (Exception e) {}
+						} catch (Throwable t) {
+							if (t.getMessage() != null) Solution.errors += t.getMessage();
+						}
+						
+						SimLive.shell.getDisplay().asyncExec(new Runnable() {
+							public void run() {
+								progressBar.setSelection(0);
+								SimLive.setResultLabel(resultComposite, false, false, false);
+								setTextToLog();
+							}
+						});
+						
+						SimLive.freezeGUI(false);
 					}
 				});
 				thread.start();

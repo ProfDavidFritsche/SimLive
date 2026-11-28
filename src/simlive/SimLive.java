@@ -390,16 +390,16 @@ public class SimLive {
             		view.isControlKeyPressed = true;
             	}
             	if(arg0.keyCode == SWT.ESC && SolutionDialog.thread != null && SolutionDialog.thread.isAlive()) {
+            		SolutionDialog.thread.stop();
+            		
             		if (!((SolutionDialog) SimLive.dialogArea).resultsAvailable()) {
             			resetPost();
                 		Solution.resetLog();
+                		Composite parent = dialogArea.getParent();
+                		disposeDialogAreas();
+                		dialogArea = new SolutionDialog(parent, SWT.NONE, model);
+                		parent.layout();
             		}
-            		SolutionDialog.thread.stop();
-            		freezeGUI(false);
-            		Composite parent = dialogArea.getParent();
-            		disposeDialogAreas();
-            		dialogArea = new SolutionDialog(parent, SWT.NONE, model);
-					parent.layout();
             		
             		try {
 						SimLive.messageBox(true, "Solution stopped by user.");
