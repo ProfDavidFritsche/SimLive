@@ -829,6 +829,7 @@ public class Solution {
 		else {
 			nIncrements = 0;
 			increments = null;
+			D = V = null;
 			errors += text+"\n";
 		}
 		return false;
