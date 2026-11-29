@@ -394,11 +394,6 @@ public class SimLive {
             		
             		if (!((SolutionDialog) SimLive.dialogArea).resultsAvailable()) {
             			resetPost();
-                		Solution.resetLog();
-                		Composite parent = dialogArea.getParent();
-                		disposeDialogAreas();
-                		dialogArea = new SolutionDialog(parent, SWT.NONE, model);
-                		parent.layout();
             		}
             		
             		try {
