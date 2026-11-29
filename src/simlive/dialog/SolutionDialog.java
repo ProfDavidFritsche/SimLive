@@ -237,12 +237,15 @@ public class SolutionDialog extends Composite {
 							if (solution.checkModel()) {
 								solution.initialize();
 								solution.calculate(SolutionDialog.this);
-								if (solution.getNumberOfIncrements() > 0) {
-									SimLive.initPost(solution);
-								}
 							}
 						} catch (Throwable t) {
-							if (t.getMessage() != null) Solution.errors += t.getMessage();
+							if (t.getMessage() != null) {
+								solution.solutionError(solution.getPostInc(), t.getMessage());
+							}
+						}
+						
+						if (solution.getPostInc() > 1 || solution.getD() != null) {
+							SimLive.initPost(solution);
 						}
 						
 						SimLive.shell.getDisplay().asyncExec(new Runnable() {

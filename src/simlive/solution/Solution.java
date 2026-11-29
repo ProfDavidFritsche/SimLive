@@ -42,6 +42,7 @@ public class Solution {
 			"Update Model...", "Reorder Nodes...", "Calculating...", "No Solution"};
 	private boolean isWriteMatrixView;
 	private int nIncrements;
+	private int postInc;
 	private double minElemLength = Double.MAX_VALUE;
 	private Contact[] contacts; //parallelStream
 	private int nSuppressedDofs = 0; //solve2d
@@ -383,6 +384,7 @@ public class Solution {
 		
 		for (int i = startInc; i < startInc+step.nIncrements+1; i++) {
 			
+			postInc = i;
 			double time = (i-startInc)*timeStep+startTime;
 			
 			logBuffer += "Increment "+i+": Time = "+SimLive.double2String(time)+"\n";
@@ -420,19 +422,14 @@ public class Solution {
 				Matrix delta_f_constr = constraintMethod.getConstrainedRHS(f_ext.minus(f_int), C_reaction_global.plus(C_coupling_global), G, g);
 				Matrix delta_u_constr = null;
 				
-				try {
-					LUDecomposition.copyFlag = isWriteMatrixView;
-					if (Model.twoDimensional) {
-						K_constr = getMatrix2d(K_constr);
-						delta_f_constr = getVector2d(delta_f_constr, false);
-						delta_u_constr = getVector2d(K_constr.solve(delta_f_constr), true);
-					}
-					else {
-						delta_u_constr = K_constr.solve(delta_f_constr);
-					}
+				LUDecomposition.copyFlag = isWriteMatrixView;
+				if (Model.twoDimensional) {
+					K_constr = getMatrix2d(K_constr);
+					delta_f_constr = getVector2d(delta_f_constr, false);
+					delta_u_constr = getVector2d(K_constr.solve(delta_f_constr), true);
 				}
-				catch (RuntimeException e) {
-					return solutionError(i, e.getMessage());
+				else {
+					delta_u_constr = K_constr.solve(delta_f_constr);
 				}
 			
 				Matrix delta_u_global = constraintMethod.getFullSolution(delta_u_constr, G);
@@ -521,7 +518,7 @@ public class Solution {
 		}
 		Matrix u_global_old = u_global.copy();
 		
-		int postInc = startInc;
+		postInc = startInc;
 		int nInc = new Increment(this, 0.0, stepNr).getNumberOfDynamicTimeSteps(nDofs, u_global, step);
 		double timeStep = step.duration/nInc;
 		
@@ -570,32 +567,27 @@ public class Solution {
 			Matrix delta_f_constr = constraintMethod.getConstrainedRHS(f_ext.minus(f_int), new Matrix(nDofs, 1), G, g);
 			
 			Matrix a_constr = null;
-			try {
-				LUDecomposition.copyFlag = isWriteMatrixView;
-				if (Model.twoDimensional) {
-					M_constr = getMatrix2d(M_constr);
-					delta_f_constr = getVector2d(delta_f_constr, false);
-					a_constr = getVector2d(M_constr.solve(delta_f_constr), true);
-				}
-				else {
-					a_constr = M_constr.solve(delta_f_constr);
-				}
-				
-				// modification of a_constr for finite rotations
-				if (refModel.settings.isLargeDisplacement) {
-					for (int n = 0; n < refModel.getNodes().size(); n++) if (refModel.getNodes().get(n).isRotationalDOF()) {
-						int dof = dofOfNodeID[n];
-						Matrix PsiDotDot = a_constr.getMatrix(dof+3, dof+5, 0, 0);
-						Matrix PsiDot = v_global.getMatrix(dof+3, dof+5, 0, 0);
-						Matrix Psi = u_global.getMatrix(dof+3, dof+5, 0, 0);
-						Matrix T = Beam.getT(Psi);						
-						Matrix TDot = Beam.getTDot(Psi, PsiDot);
-						a_constr.setMatrix(dof+3, 0, T.times(PsiDotDot).plus(TDot.times(PsiDot)));
-					}
-				}
+			LUDecomposition.copyFlag = isWriteMatrixView;
+			if (Model.twoDimensional) {
+				M_constr = getMatrix2d(M_constr);
+				delta_f_constr = getVector2d(delta_f_constr, false);
+				a_constr = getVector2d(M_constr.solve(delta_f_constr), true);
 			}
-			catch (RuntimeException e) {
-				return solutionError(postInc, e.getMessage());
+			else {
+				a_constr = M_constr.solve(delta_f_constr);
+			}
+			
+			// modification of a_constr for finite rotations
+			if (refModel.settings.isLargeDisplacement) {
+				for (int n = 0; n < refModel.getNodes().size(); n++) if (refModel.getNodes().get(n).isRotationalDOF()) {
+					int dof = dofOfNodeID[n];
+					Matrix PsiDotDot = a_constr.getMatrix(dof+3, dof+5, 0, 0);
+					Matrix PsiDot = v_global.getMatrix(dof+3, dof+5, 0, 0);
+					Matrix Psi = u_global.getMatrix(dof+3, dof+5, 0, 0);
+					Matrix T = Beam.getT(Psi);						
+					Matrix TDot = Beam.getTDot(Psi, PsiDot);
+					a_constr.setMatrix(dof+3, 0, T.times(PsiDotDot).plus(TDot.times(PsiDot)));
+				}
 			}
 			
 			Matrix a_global = constraintMethod.getFullSolution(a_constr, G);
@@ -660,28 +652,23 @@ public class Solution {
 		Matrix M_constr = constraintMethod.getConstrainedMatrix(M_global, G);
 		Matrix K_constr = constraintMethod.getConstrainedMatrix(K_global, G);
 		
-		try {
-			if (Model.twoDimensional) {
-				M_constr = getMatrix2d(M_constr);
-				K_constr = getMatrix2d(K_constr);
-			}
-			LUDecomposition.copyFlag = false;
-			Matrix A = M_constr.solve(K_constr);
-			
-			logBuffer += "Calculate Eigenmodes...\n";
-			dialog.updateLog();
-			
-			EigenvalueDecomposition eig = A.eig(true);
-			Matrix Dmatrix = eig.getD();
-			D = new Matrix(Dmatrix.getRowDimension(), 1);
-			for (int i = 0; i < Dmatrix.getRowDimension(); i++) {
-				D.set(i, 0, Dmatrix.get(i, i));
-			}
-			V = eig.getV();
+		if (Model.twoDimensional) {
+			M_constr = getMatrix2d(M_constr);
+			K_constr = getMatrix2d(K_constr);
 		}
-		catch (RuntimeException e) {
-			return solutionError(0, e.getMessage());
+		LUDecomposition.copyFlag = false;
+		Matrix A = M_constr.solve(K_constr);
+		
+		logBuffer += "Calculate Eigenmodes...\n";
+		dialog.updateLog();
+		
+		EigenvalueDecomposition eig = A.eig(true);
+		Matrix Dmatrix = eig.getD();
+		D = new Matrix(Dmatrix.getRowDimension(), 1);
+		for (int i = 0; i < Dmatrix.getRowDimension(); i++) {
+			D.set(i, 0, Dmatrix.get(i, i));
 		}
+		V = eig.getV();
 		
 		logBuffer += "Sort Eigenmodes...\n";
 		dialog.updateLog();
@@ -833,7 +820,7 @@ public class Solution {
 		return solutionError(0, "No eigenmode was calculated.");
 	}
 	
-	private boolean solutionError(int postInc, String text) {
+	public boolean solutionError(int postInc, String text) {
 		if (postInc > 1) {
 			nIncrements = postInc - 1;
 			increments = Arrays.copyOf(increments, postInc);
@@ -909,6 +896,10 @@ public class Solution {
 	
 	public int getNumberOfDofs() {
 		return nDofs;
+	}
+	
+	public int getPostInc() {
+		return postInc;
 	}
 	
 	public int getNumberOfIncrements() {
