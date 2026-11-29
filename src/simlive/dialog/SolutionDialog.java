@@ -1,6 +1,4 @@
 package simlive.dialog;
-import java.util.ArrayList;
-
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
@@ -12,7 +10,6 @@ import org.eclipse.swt.widgets.ProgressBar;
 import simlive.SimLive;
 import simlive.model.Model;
 import simlive.solution.ConstraintMethod;
-import simlive.solution.Increment;
 import simlive.solution.Solution;
 
 import org.eclipse.swt.widgets.Button;
@@ -270,16 +267,8 @@ public class SolutionDialog extends Composite {
 	
 	public boolean resultsAvailable() {
 		if (solution != null) {
-			ArrayList<Increment> increments = new ArrayList<Increment>();
-			for (int inc = 0; inc < solution.getNumberOfIncrements(); inc++) {
-				if (solution.getIncrement(inc) != null && solution.getIncrement(inc).get_u_global() != null) {
-					increments.add(solution.getIncrement(inc));
-				}
-			}
-			if (increments.size() > 0) {
-				solution.setIncrements(increments.toArray(new Increment[increments.size()]));
-				Solution.errors += "Stopped by user. " + " Results are available.\n";
-				SimLive.initPost(solution);
+			solution.solutionError(solution.getPostInc(), "Stopped by user.");
+			if (solution.getPostInc() > 1) {
 				return true;
 			}
 		}
