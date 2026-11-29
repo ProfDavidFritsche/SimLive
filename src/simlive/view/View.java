@@ -6433,24 +6433,24 @@ public class View {
 			Element element = set.getElements().get(e);
 			if (element.getType() == Element.Type.TRI) {
 				if (major) {
-					renderPrincipalVectorsForTri(gl2, glu, (Tri) element, inc, true, max, arrowSize, arrowLength, outside, inside, sign);
+					renderPrincipalVectorsForTri(gl2, glu, (Tri) element, inc, true, width, max, arrowSize, arrowLength, outside, inside, sign);
 				}
 				if (minor) {
-					renderPrincipalVectorsForTri(gl2, glu, (Tri) element, inc, false, max, arrowSize, arrowLength, outside, inside, sign);
+					renderPrincipalVectorsForTri(gl2, glu, (Tri) element, inc, false, width, max, arrowSize, arrowLength, outside, inside, sign);
 				}
 			}
 			if (element.getType() == Element.Type.QUAD) {
 				if (major) {
-					renderPrincipalVectorsForQuad(gl2, glu, (Quad) element, inc, true, max, arrowSize, arrowLength, outside, inside, sign);
+					renderPrincipalVectorsForQuad(gl2, glu, (Quad) element, inc, true, width, max, arrowSize, arrowLength, outside, inside, sign);
 				}
 				if (minor) {
-					renderPrincipalVectorsForQuad(gl2, glu, (Quad) element, inc, false, max, arrowSize, arrowLength, outside, inside, sign);
+					renderPrincipalVectorsForQuad(gl2, glu, (Quad) element, inc, false, width, max, arrowSize, arrowLength, outside, inside, sign);
 				}
 			}
 		}
 	}
 	
-	private void renderPrincipalVectorsForTri(GL2 gl2, GLU glu, Tri tri, int inc, boolean major,
+	private void renderPrincipalVectorsForTri(GL2 gl2, GLU glu, Tri tri, int inc, boolean major, double width,
 			double max, double arrowSize, double arrowLength, GLUquadric outside, GLUquadric inside, int sign) {
 		int elementID = tri.getID();
 		Matrix R = new Matrix(Rr[elementID]);		
@@ -6486,20 +6486,22 @@ public class View {
 			length = 0.0;
 		}
 		
-		gl2.glPushMatrix();
-		double offset = sign*(tri.getThickness()/2.0+3*SimLive.ARROW_RADIUS_FRACTION*arrowSize);
-    	gl2.glTranslated(coords[0]+R.get(0, 2)*offset, coords[1]+R.get(1, 2)*offset, coords[2]+R.get(2, 2)*offset);
-    	gl2.glMultMatrixd(RR, 0);
-    	gl2.glRotatef(90, 0, 1, 0);
-    	gl2.glRotated(-angle*180.0/Math.PI, 1, 0, 0);
-    	
-    	drawPrincipalArrow(gl2, glu, SimLive.ARROW_RADIUS_FRACTION*arrowSize, 0.5*length-SimLive.ARROW_HEAD_FRACTION*arrowSize, SimLive.ARROW_HEAD_FRACTION*arrowSize, flip, outside, inside);
-		gl2.glRotatef(180, 1, 0, 0);
-		drawPrincipalArrow(gl2, glu, SimLive.ARROW_RADIUS_FRACTION*arrowSize, 0.5*length-SimLive.ARROW_HEAD_FRACTION*arrowSize, SimLive.ARROW_HEAD_FRACTION*arrowSize, flip, outside, inside);
-		gl2.glPopMatrix();
+		if (length*zoom*width > 1.0) {
+			gl2.glPushMatrix();
+			double offset = sign*(tri.getThickness()/2.0+3*SimLive.ARROW_RADIUS_FRACTION*arrowSize);
+	    	gl2.glTranslated(coords[0]+R.get(0, 2)*offset, coords[1]+R.get(1, 2)*offset, coords[2]+R.get(2, 2)*offset);
+	    	gl2.glMultMatrixd(RR, 0);
+	    	gl2.glRotatef(90, 0, 1, 0);
+	    	gl2.glRotated(-angle*180.0/Math.PI, 1, 0, 0);
+	    	
+	    	drawPrincipalArrow(gl2, glu, SimLive.ARROW_RADIUS_FRACTION*arrowSize, 0.5*length-SimLive.ARROW_HEAD_FRACTION*arrowSize, SimLive.ARROW_HEAD_FRACTION*arrowSize, flip, outside, inside);
+			gl2.glRotatef(180, 1, 0, 0);
+			drawPrincipalArrow(gl2, glu, SimLive.ARROW_RADIUS_FRACTION*arrowSize, 0.5*length-SimLive.ARROW_HEAD_FRACTION*arrowSize, SimLive.ARROW_HEAD_FRACTION*arrowSize, flip, outside, inside);
+			gl2.glPopMatrix();
+		}
 	}
 	
-	private void renderPrincipalVectorsForQuad(GL2 gl2, GLU glu, Quad quad, int inc, boolean major,
+	private void renderPrincipalVectorsForQuad(GL2 gl2, GLU glu, Quad quad, int inc, boolean major, double width,
 			double max, double arrowSize, double arrowLength, GLUquadric outside, GLUquadric inside, int sign) {
 		double[][] nodeCoords = new double[4][];
     	for (int i = 0; i < 4; i++) {
@@ -6558,17 +6560,19 @@ public class View {
 				length = 0.0;
 			}
 			
-			gl2.glPushMatrix();
-			double offset = sign*(quad.getThickness()/2.0+3*SimLive.ARROW_RADIUS_FRACTION*arrowSize);
-	    	gl2.glTranslated(coords[0]+R.get(0, 2)*offset, coords[1]+R.get(1, 2)*offset, coords[2]+R.get(2, 2)*offset);
-	    	gl2.glMultMatrixd(RR, 0);
-	    	gl2.glRotatef(90, 0, 1, 0);
-	    	gl2.glRotated(-angle*180.0/Math.PI, 1, 0, 0);
-	    	
-	    	drawPrincipalArrow(gl2, glu, SimLive.ARROW_RADIUS_FRACTION*arrowSize, 0.5*length-SimLive.ARROW_HEAD_FRACTION*arrowSize, SimLive.ARROW_HEAD_FRACTION*arrowSize, flip, outside, inside);
-			gl2.glRotatef(180, 1, 0, 0);
-			drawPrincipalArrow(gl2, glu, SimLive.ARROW_RADIUS_FRACTION*arrowSize, 0.5*length-SimLive.ARROW_HEAD_FRACTION*arrowSize, SimLive.ARROW_HEAD_FRACTION*arrowSize, flip, outside, inside);
-			gl2.glPopMatrix();
+			if (length*zoom*width > 1.0) {
+				gl2.glPushMatrix();
+				double offset = sign*(quad.getThickness()/2.0+3*SimLive.ARROW_RADIUS_FRACTION*arrowSize);
+		    	gl2.glTranslated(coords[0]+R.get(0, 2)*offset, coords[1]+R.get(1, 2)*offset, coords[2]+R.get(2, 2)*offset);
+		    	gl2.glMultMatrixd(RR, 0);
+		    	gl2.glRotatef(90, 0, 1, 0);
+		    	gl2.glRotated(-angle*180.0/Math.PI, 1, 0, 0);
+		    	
+		    	drawPrincipalArrow(gl2, glu, SimLive.ARROW_RADIUS_FRACTION*arrowSize, 0.5*length-SimLive.ARROW_HEAD_FRACTION*arrowSize, SimLive.ARROW_HEAD_FRACTION*arrowSize, flip, outside, inside);
+				gl2.glRotatef(180, 1, 0, 0);
+				drawPrincipalArrow(gl2, glu, SimLive.ARROW_RADIUS_FRACTION*arrowSize, 0.5*length-SimLive.ARROW_HEAD_FRACTION*arrowSize, SimLive.ARROW_HEAD_FRACTION*arrowSize, flip, outside, inside);
+				gl2.glPopMatrix();
+			}
 		}
 	}
 	
