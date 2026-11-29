@@ -821,7 +821,7 @@ public class Solution {
 	}
 	
 	public boolean solutionError(int postInc, String text) {
-		if (postInc > 1) {
+		if (postInc > 0) {
 			nIncrements = postInc - 1;
 			increments = Arrays.copyOf(increments, postInc);
 			errors += text + " Results are available.\n";

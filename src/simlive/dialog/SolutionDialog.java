@@ -241,7 +241,7 @@ public class SolutionDialog extends Composite {
 							}
 						}
 						
-						if (solution.getPostInc() > 1 || solution.getD() != null) {
+						if (solution.getPostInc() > 0 || solution.getD() != null) {
 							SimLive.initPost(solution);
 						}
 						
@@ -266,13 +266,8 @@ public class SolutionDialog extends Composite {
 	}
 	
 	public boolean resultsAvailable() {
-		if (solution != null) {
-			solution.solutionError(solution.getPostInc(), "Stopped by user.");
-			if (solution.getPostInc() > 1) {
-				return true;
-			}
-		}
-		return false;
+		solution.solutionError(solution.getPostInc(), "Stopped by user.");
+		return solution.getPostInc() > 0;
 	}
 	
 	/*public void setToNoSolution() {
