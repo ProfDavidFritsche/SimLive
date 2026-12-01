@@ -458,6 +458,7 @@ public class SimLive {
 						if (fileDialog.open() != null) {
 							Model oldModel = model;
 							Settings oldSettings = model.settings;
+							boolean oldTwoDimensional = Model.twoDimensional;
 							Mode oldMode = mode;
 							mode = Mode.NONE;
 							freezeGUI(true);
@@ -465,6 +466,7 @@ public class SimLive {
 									System.getProperty("file.separator")+fileDialog.getFileName())) {
 								model = oldModel;
 								model.settings = oldSettings;
+								Model.twoDimensional = oldTwoDimensional;
 						        mode = oldMode;
 						        
 								MessageBox messageBox = new MessageBox(shell, SWT.ERROR);
