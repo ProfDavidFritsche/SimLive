@@ -1688,6 +1688,11 @@ public class XML {
 			setDoubleAttribute(XMLrow, "factor", timeTable.getFactor(n));
 			XMLtimeTable.addContent(XMLrow);
 		}
+		setStringAttribute(XMLtimeTable, "type", timeTable.getType().toString());
+		setDoubleAttribute(XMLtimeTable, "omega", timeTable.getOmega());
+		setDoubleAttribute(XMLtimeTable, "phaseShift", timeTable.getPhaseShift());
+		setDoubleAttribute(XMLtimeTable, "start", timeTable.getStart());
+		setDoubleAttribute(XMLtimeTable, "end", timeTable.getEnd());
 		element.addContent(XMLtimeTable);
 	}
 	
@@ -1703,7 +1708,17 @@ public class XML {
 			factor[i] = getDoubleAttribute(XMLrow, "factor");
 		}
 		
-		return new TimeTable(time, factor);
+		TimeTable timeTable = new TimeTable(time, factor);
+		
+		if (XMLtimeTable.getAttribute("type") != null) {
+			timeTable.setType(TimeTable.Type.valueOf(getStringAttribute(XMLtimeTable, "type")));
+			timeTable.setOmega(getDoubleAttribute(XMLtimeTable, "omega"));
+			timeTable.setPhaseShift(getDoubleAttribute(XMLtimeTable, "phaseShift"));
+			timeTable.setStart(getDoubleAttribute(XMLtimeTable, "start"));
+			timeTable.setEnd(getDoubleAttribute(XMLtimeTable, "end"));
+		}
+		
+		return timeTable;
 	}
 	
 	private static void setDoubleAttribute(org.jdom.Element element,

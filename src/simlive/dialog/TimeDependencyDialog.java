@@ -18,6 +18,7 @@ import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
+import org.eclipse.swt.widgets.Event;
 import org.eclipse.swt.widgets.FileDialog;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.wb.swt.SWTResourceManager;
@@ -25,21 +26,25 @@ import org.eclipse.wb.swt.SWTResourceManager;
 import simlive.SimLive;
 import simlive.misc.Units;
 import simlive.model.TimeTable;
+import simlive.model.TimeTable.Type;
 
 import org.eclipse.swt.widgets.Table;
 import org.eclipse.swt.widgets.TableColumn;
 import org.eclipse.swt.widgets.TableItem;
 import org.eclipse.swt.widgets.Text;
 import org.eclipse.swt.widgets.Button;
+import org.eclipse.swt.widgets.Combo;
 import org.eclipse.swt.events.ControlAdapter;
 import org.eclipse.swt.events.ControlEvent;
+import org.eclipse.swt.events.FocusAdapter;
+import org.eclipse.swt.events.FocusEvent;
 
 public class TimeDependencyDialog extends Composite {
 	
 	private Table table;
 	private Composite composite;
 	private Button btnRow_1;
-	private Label label;
+	private Combo combo;
 	
 	/**
 	 * Create the composite.
@@ -58,80 +63,39 @@ public class TimeDependencyDialog extends Composite {
 		lblTimeDependency.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 4, 1));
 		lblTimeDependency.setFont(SimLive.FONT_BOLD);
 		lblTimeDependency.setText("Time Dependency");
-
-		label = new Label(this, SWT.NONE);
-		composite = getTable(timeTable);
 		
-		new Label(this, SWT.NONE);
+		Label lblType = new Label(this, SWT.NONE);
+		lblType.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
+		lblType.setText("Type:");
 		
-		Button btnImport = new Button(this, SWT.NONE);
-		btnImport.addSelectionListener(new SelectionAdapter() {
+		combo = new Combo(this, SWT.READ_ONLY);
+		combo.addSelectionListener(new SelectionAdapter() {
 			@Override
-			public void widgetSelected(SelectionEvent arg0) {
-				FileDialog fileDialog = new FileDialog(SimLive.shell, SWT.OPEN);
-				String[] filter = new String[1];
-				filter[0] = "*.csv";
-				fileDialog.setFilterExtensions(filter);						
-				if (fileDialog.open() != null) {
-					TimeTable importTimeTable = importTimeTable(fileDialog.getFilterPath()+
-							System.getProperty("file.separator")+fileDialog.getFileName());
-					if (importTimeTable != null) {
-						timeTable.setNumberOfRows(importTimeTable.getNumberOfRows());
-						for (int i = 0; i < importTimeTable.getNumberOfRows(); i++) {
-							timeTable.setTime(importTimeTable.getTime(i), i);
-							timeTable.setFactor(importTimeTable.getFactor(i), i);
-						}
-						composite.dispose();
-						composite = getTable(timeTable);
-						composite.moveBelow(label);
-						composite.getParent().layout();
-						btnRow_1.setEnabled(timeTable.getNumberOfRows() > 1);
-					}
-					else {
-						SimLive.messageBox(true, "Error reading from file.");
-					}
+			public void widgetSelected(SelectionEvent e) {				
+				Composite p = composite.getParent();
+				composite.dispose();
+				p.layout();
+				timeTable.setType(TimeTable.Type.values()[combo.getSelectionIndex()]);
+				if (combo.getSelectionIndex() == 0) {
+					composite = getCompositeTable(timeTable);
 				}
+				else {
+					composite = getCompositeFunction(timeTable);
+				}
+				composite.moveBelow(combo);
+				p.layout();
 			}
 		});
-		btnImport.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		btnImport.setText("Import...");
-		
-		Button btnRow = new Button(this, SWT.NONE);
-		btnRow.addSelectionListener(new SelectionAdapter() {
-			@Override
-			public void widgetSelected(SelectionEvent e) {
-				int value = timeTable.getNumberOfRows()+1;
-				timeTable.setNumberOfRows(value);
-				composite.dispose();
-				composite = getTable(timeTable);
-				composite.moveBelow(label);
-				composite.getParent().layout();
-				btnRow_1.setEnabled(timeTable.getNumberOfRows() > 1);
-				table.setSelection(table.getItemCount()-1);
-				table.showSelection();
-			}
-		});
-		btnRow.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		btnRow.setText("Row +");
-		
-		btnRow_1 = new Button(this, SWT.NONE);
-		btnRow_1.addSelectionListener(new SelectionAdapter() {
-			@Override
-			public void widgetSelected(SelectionEvent e) {
-				int value = timeTable.getNumberOfRows()-1;
-				timeTable.setNumberOfRows(value);
-				composite.dispose();
-				composite = getTable(timeTable);
-				composite.moveBelow(label);
-				composite.getParent().layout();
-				btnRow_1.setEnabled(timeTable.getNumberOfRows() > 1);
-				table.setSelection(table.getItemCount()-1);
-				table.showSelection();
-			}
-		});
-		btnRow_1.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		btnRow_1.setEnabled(timeTable.getNumberOfRows() > 1);
-		btnRow_1.setText("Row -");
+		combo.setItems(new String[] {"Table", "Sine Function"});
+		combo.select(timeTable.getType().ordinal());
+		combo.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 3, 1));
+
+		if (combo.getSelectionIndex() == 0) {
+			composite = getCompositeTable(timeTable);
+		}
+		else {
+			composite = getCompositeFunction(timeTable);
+		}		
 	}
 	
 	private TimeTable importTimeTable(String fileName) {
@@ -167,19 +131,153 @@ public class TimeDependencyDialog extends Composite {
         return null;
 	}
 	
-	private Composite getTable(final TimeTable timeTable) {
-		int rows = timeTable.getNumberOfRows();
-		
-		Composite composite = new Composite(this, SWT.NONE);
-		composite.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, true, 3, 1));
-		GridLayout gl_composite = new GridLayout(1, false);
+	private Composite getCompositeFunction(TimeTable timeTable) {
+		composite = new Composite(this, SWT.NONE);
+		composite.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, true, 4, 1));
+		GridLayout gl_composite = new GridLayout(4, true);
 		SimLive.formatGridLayoutForComposite(gl_composite);
 		composite.setLayout(gl_composite);
 		
+		if (timeTable.getType() == Type.SINE_FUNCTION) {
+			Label lblFormula = new Label(composite, SWT.NONE);
+			lblFormula.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
+			lblFormula.setText("Load Factor:");
+			Label lblFormula_1 = new Label(composite, SWT.NONE);
+			lblFormula_1.setLayoutData(new GridData(SWT.LEFT, SWT.CENTER, true, false, 3, 1));
+			lblFormula_1.setText("f(t) = sin(\u03A9\u22c5t + \u0394\u03C6)");
+			
+			Label lblOmega = new Label(composite, SWT.NONE);
+			lblOmega.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
+			lblOmega.setText("\u03A9:");
+			
+			final Text text = new Text(composite, SWT.BORDER);
+			text.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 2, 1));
+			text.addFocusListener(new FocusAdapter() {
+				@Override
+				public void focusLost(FocusEvent e) {
+					text.notifyListeners(SWT.DefaultSelection, new Event());
+				}
+			});
+			text.addSelectionListener(new SelectionAdapter() {
+				@Override
+				public void widgetDefaultSelected(SelectionEvent e) {
+					timeTable.setOmega(SimLive.getInputDouble(text));
+				}
+			});
+			text.addVerifyListener(new VerifyListener() {
+				public void verifyText(VerifyEvent arg0) {
+					if (!SimLive.isInputValid(arg0, false)) arg0.doit = false;
+				}
+			});
+			text.setText(SimLive.double2String(timeTable.getOmega()));
+			
+			Label lblUnit = new Label(composite, SWT.NONE);
+			lblUnit.setLayoutData(new GridData(SWT.LEFT, SWT.CENTER, true, false, 1, 1));
+			lblUnit.setText("1/s");
+			
+			Label lblShift = new Label(composite, SWT.NONE);
+			lblShift.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
+			lblShift.setText("\u0394\u03C6:");
+			
+			final Text text_1 = new Text(composite, SWT.BORDER);
+			text_1.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 2, 1));
+			text_1.addFocusListener(new FocusAdapter() {
+				@Override
+				public void focusLost(FocusEvent e) {
+					text_1.notifyListeners(SWT.DefaultSelection, new Event());
+				}
+			});
+			text_1.addSelectionListener(new SelectionAdapter() {
+				@Override
+				public void widgetDefaultSelected(SelectionEvent e) {
+					timeTable.setPhaseShift(SimLive.getInputDouble(text_1));
+				}
+			});
+			text_1.addVerifyListener(new VerifyListener() {
+				public void verifyText(VerifyEvent arg0) {
+					if (!SimLive.isInputValid(arg0, true)) arg0.doit = false;
+				}
+			});
+			text_1.setText(SimLive.double2String(timeTable.getPhaseShift()));
+			
+			new Label(composite, SWT.NONE);
+		}
+		
+		Label lblStart = new Label(composite, SWT.NONE);
+		lblStart.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
+		lblStart.setText("Start:");
+		
+		final Text text = new Text(composite, SWT.BORDER);
+		text.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 2, 1));
+		text.addFocusListener(new FocusAdapter() {
+			@Override
+			public void focusLost(FocusEvent e) {
+				text.notifyListeners(SWT.DefaultSelection, new Event());
+			}
+		});
+		text.addSelectionListener(new SelectionAdapter() {
+			@Override
+			public void widgetDefaultSelected(SelectionEvent e) {
+				timeTable.setStart(SimLive.getInputDouble(text));
+			}
+		});
+		text.addVerifyListener(new VerifyListener() {
+			public void verifyText(VerifyEvent arg0) {
+				if (!SimLive.isInputValid(arg0, false)) arg0.doit = false;
+			}
+		});
+		text.setText(SimLive.double2String(timeTable.getStart()));
+		
+		Label lblUnit_1 = new Label(composite, SWT.NONE);
+		lblUnit_1.setLayoutData(new GridData(SWT.LEFT, SWT.CENTER, true, false, 1, 1));
+		lblUnit_1.setText("s");
+		
+		Label lblEnd = new Label(composite, SWT.NONE);
+		lblEnd.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
+		lblEnd.setText("End:");
+		
+		final Text text_1 = new Text(composite, SWT.BORDER);
+		text_1.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 2, 1));
+		text_1.addFocusListener(new FocusAdapter() {
+			@Override
+			public void focusLost(FocusEvent e) {
+				text_1.notifyListeners(SWT.DefaultSelection, new Event());
+			}
+		});
+		text_1.addSelectionListener(new SelectionAdapter() {
+			@Override
+			public void widgetDefaultSelected(SelectionEvent e) {
+				timeTable.setEnd(SimLive.getInputDouble(text_1));
+			}
+		});
+		text_1.addVerifyListener(new VerifyListener() {
+			public void verifyText(VerifyEvent arg0) {
+				if (!SimLive.isInputValid(arg0, false)) arg0.doit = false;
+			}
+		});
+		text_1.setText(SimLive.double2String(timeTable.getEnd()));
+		
+		Label lblUnit_2 = new Label(composite, SWT.NONE);
+		lblUnit_2.setLayoutData(new GridData(SWT.LEFT, SWT.CENTER, true, false, 1, 1));
+		lblUnit_2.setText("s");
+		
+		return composite;
+	}
+	
+	private Composite getCompositeTable(TimeTable timeTable) {
+		composite = new Composite(this, SWT.NONE);
+		composite.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, true, 4, 1));
+		GridLayout gl_composite = new GridLayout(4, true);
+		SimLive.formatGridLayoutForComposite(gl_composite);
+		composite.setLayout(gl_composite);
+		
+		new Label(composite, SWT.NONE);
+		
 		table = new Table(composite, SWT.BORDER | SWT.FULL_SELECTION | SWT.HIDE_SELECTION | SWT.VIRTUAL | SWT.NO_SCROLL | SWT.V_SCROLL);
-		table.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, true, 1, 1));
+		table.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, true, 3, 1));
 		table.setHeaderVisible(true);
 		table.setLinesVisible(true);
+		table.setHeaderBackground(SWTResourceManager.getColor(SWT.COLOR_WIDGET_BACKGROUND));
 		
 		TableColumn tblclmnTime = new TableColumn(table, SWT.NONE);
 		tblclmnTime.setResizable(false);
@@ -189,7 +287,7 @@ public class TimeDependencyDialog extends Composite {
 		tblclmnFactor.setResizable(false);
 		tblclmnFactor.setText("Load Factor");
 		
-		for (int i = 0; i < rows; i++) {
+		for (int i = 0; i < timeTable.getNumberOfRows(); i++) {
 			TableItem tableItem = new TableItem(table, SWT.NONE);
 			String[] strArray = new String[] {"", ""};
 			if (i < timeTable.getNumberOfRows()) {
@@ -273,10 +371,81 @@ public class TimeDependencyDialog extends Composite {
 				tblclmnFactor.setWidth(table.getClientArea().width/2);
 			}
 		});
-	    
-	    return composite;
+		
+		new Label(composite, SWT.NONE);
+		
+		Button btnImport = new Button(composite, SWT.NONE);
+		btnImport.addSelectionListener(new SelectionAdapter() {
+			@Override
+			public void widgetSelected(SelectionEvent arg0) {
+				FileDialog fileDialog = new FileDialog(SimLive.shell, SWT.OPEN);
+				String[] filter = new String[1];
+				filter[0] = "*.csv";
+				fileDialog.setFilterExtensions(filter);						
+				if (fileDialog.open() != null) {
+					TimeTable importTimeTable = importTimeTable(fileDialog.getFilterPath()+
+							System.getProperty("file.separator")+fileDialog.getFileName());
+					if (importTimeTable != null) {
+						timeTable.setNumberOfRows(importTimeTable.getNumberOfRows());
+						for (int i = 0; i < importTimeTable.getNumberOfRows(); i++) {
+							timeTable.setTime(importTimeTable.getTime(i), i);
+							timeTable.setFactor(importTimeTable.getFactor(i), i);
+						}
+						composite.dispose();
+						composite = getCompositeTable(timeTable);
+						composite.moveBelow(combo);
+						composite.getParent().layout();
+						btnRow_1.setEnabled(timeTable.getNumberOfRows() > 1);
+					}
+					else {
+						SimLive.messageBox(true, "Error reading from file.");
+					}
+				}
+			}
+		});
+		btnImport.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		btnImport.setText("Import...");
+		
+		Button btnRow = new Button(composite, SWT.NONE);
+		btnRow.addSelectionListener(new SelectionAdapter() {
+			@Override
+			public void widgetSelected(SelectionEvent e) {
+				int value = timeTable.getNumberOfRows()+1;
+				timeTable.setNumberOfRows(value);
+				composite.dispose();
+				composite = getCompositeTable(timeTable);
+				composite.moveBelow(combo);
+				composite.getParent().layout();
+				btnRow_1.setEnabled(timeTable.getNumberOfRows() > 1);
+				table.setSelection(table.getItemCount()-1);
+				table.showSelection();
+			}
+		});
+		btnRow.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		btnRow.setText("Row +");
+		
+		btnRow_1 = new Button(composite, SWT.NONE);
+		btnRow_1.addSelectionListener(new SelectionAdapter() {
+			@Override
+			public void widgetSelected(SelectionEvent e) {
+				int value = timeTable.getNumberOfRows()-1;
+				timeTable.setNumberOfRows(value);
+				composite.dispose();
+				composite = getCompositeTable(timeTable);
+				composite.moveBelow(combo);
+				composite.getParent().layout();
+				btnRow_1.setEnabled(timeTable.getNumberOfRows() > 1);
+				table.setSelection(table.getItemCount()-1);
+				table.showSelection();
+			}
+		});
+		btnRow_1.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		btnRow_1.setEnabled(timeTable.getNumberOfRows() > 1);
+		btnRow_1.setText("Row -");
+		
+		return composite;
 	}
-
+	
 	@Override
 	protected void checkSubclass() {
 		// Disable the check that prevents subclassing of SWT components
