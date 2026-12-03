@@ -547,7 +547,6 @@ public class Solution {
 			Increment increment = new Increment(this, time, stepNr);
 			
 			Matrix u_global_with_delta = u_global.times(2.0).minus(u_global_old);
-			Matrix v_half = u_global.minus(u_global_old).times(1.0/timeStep);
 			
 			/* contact search */
 			Contact.search(contacts, refModel.getContactPairs(), this, u_global_with_delta, u_global_with_delta, C_coupling_global);
@@ -564,7 +563,7 @@ public class Solution {
 			Matrix g = increment.getAssembledgMatrix(G, g_connect, g_contact, g_load).times(1.0/(timeStep*timeStep));
 			Matrix M_constr = constraintMethod.getConstrainedMatrix(M_global, G);
 			Matrix f_int = increment.assembleForceParallel(nDofs, u_global);
-			f_int = increment.addDampingForce(nDofs, f_int, u_global, v_half, dStiffElems, dMassElems);
+			f_int = increment.addDampingForce(nDofs, f_int, u_global, u_global.minus(u_global_old).times(1.0/timeStep), dStiffElems, dMassElems);
 			Matrix delta_f_constr = constraintMethod.getConstrainedRHS(f_ext.minus(f_int), new Matrix(nDofs, 1), G, g);
 			
 			Matrix a_constr = null;
