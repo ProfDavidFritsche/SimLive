@@ -130,63 +130,100 @@ public class LUDecomposition implements java.io.Serializable {
    @return               Structure to access L, U and piv.
    */
 
-   public LUDecomposition (Matrix A) {
-      // Initialize.
-      LU = copyFlag ? A.getArrayCopy() : A.getArray();
-      copyFlag = true;
-      m = A.getRowDimension();
-      n = A.getColumnDimension();
-      piv = new int[m];
-      for (int i = 0; i < m; i++) {
-         piv[i] = i;
-      }
-      pivsign = 1;
-      // Bandwidth.
-      int bandwidth = 1;
-      for (int k = 0; k < n; k++) {
-         for (int i = m-1; i > k+bandwidth; i--) {
-            if (LU[i][k] != 0.0) {
-               bandwidth = i-k;
-               break;
-            }
-         }
-      }
-      // Main loop.
-      for (int k = 0; k < n; k++) {
-         int maxRow = Math.min(m, k+1+bandwidth);
-    	 int maxColumn = Math.min(n, k+1+2*bandwidth);
-    	 // Find pivot.
-         int p = k;
-         for (int i = k+1; i < maxRow; i++) if (LU[i][k] != 0.0) {
-            if (Math.abs(LU[i][k]) > Math.abs(LU[p][k])) {
-               p = i;
-            }
-         }
-         // Exchange if necessary.
-         if (p != k) {
-            for (int j = 0; j < n; j++) {
-               double t = LU[p][j]; LU[p][j] = LU[k][j]; LU[k][j] = t;
-            }
-            int t = piv[p]; piv[p] = piv[k]; piv[k] = t;
-            pivsign = -pivsign;
-         }
-         // Compute multipliers and eliminate k-th column.
-         if (LU[k][k] != 0.0) {
-            int[] indices = new int[2*bandwidth];
-            int count = 0;
-            for (int j = k+1; j < maxColumn; j++) if (LU[k][j] != 0.0) {
-               indices[count++] = j;
-            }
-            for (int i = k+1; i < maxRow; i++) if (LU[i][k] != 0.0) {
-               LU[i][k] /= LU[k][k];
-               for (int c = 0; c < count; c++) {
-                  int j = indices[c];
-                  LU[i][j] -= LU[i][k]*LU[k][j];
-               }
-            }
-         }
-      }
-   }
+   public LUDecomposition(Matrix A) {
+	    // Initialize (assumes A is square: m == n).
+	    LU = copyFlag ? A.getArrayCopy() : A.getArray();
+	    copyFlag = true;
+	    n = A.getRowDimension();
+	    m = n;
+	    piv = new int[n];
+	    for (int i = 0; i < n; i++) {
+	        piv[i] = i;
+	    }
+	    pivsign = 1;
+
+	    if (n <= 1) {
+	        return;
+	    }
+
+	    // 1. Compute lower and upper bandwidths via cache-friendly row scans.
+	    int lowerBandwidth = 0;
+	    int upperBandwidth = 0;
+	    for (int i = 0; i < n; i++) {
+	        double[] rowI = LU[i];
+	        int maxLeft = i - lowerBandwidth;
+	        for (int j = 0; j < maxLeft; j++) {
+	            if (rowI[j] != 0.0) {
+	                lowerBandwidth = i - j;
+	                break;
+	            }
+	        }
+	        int minRight = i + upperBandwidth;
+	        for (int j = n - 1; j > minRight; j--) {
+	            if (rowI[j] != 0.0) {
+	                upperBandwidth = j - i;
+	                break;
+	            }
+	        }
+	    }
+
+	    int bandSpan = lowerBandwidth + upperBandwidth;
+	    int[] nonZeroCols = new int[Math.min(n, bandSpan)];
+
+	    // 2. Main elimination loop (last column n - 1 requires no elimination).
+	    for (int k = 0; k < n - 1; k++) {
+	        int maxRow = Math.min(n, k + 1 + lowerBandwidth);
+	        int maxColumn = Math.min(n, k + 1 + bandSpan);
+
+	        // Find pivot in column k.
+	        int p = k;
+	        double maxAbs = Math.abs(LU[k][k]);
+	        for (int i = k + 1; i < maxRow; i++) {
+	            double absVal = Math.abs(LU[i][k]);
+	            if (absVal > maxAbs) {
+	                maxAbs = absVal;
+	                p = i;
+	            }
+	        }
+
+	        // Exchange row references in O(1) time.
+	        if (p != k) {
+	            double[] tempRow = LU[p];
+	            LU[p] = LU[k];
+	            LU[k] = tempRow;
+
+	            int tempPiv = piv[p];
+	            piv[p] = piv[k];
+	            piv[k] = tempPiv;
+	            pivsign = -pivsign;
+	        }
+
+	        // Compute multipliers and eliminate k-th column.
+	        double[] rowK = LU[k];
+	        double pivotVal = rowK[k];
+	        if (pivotVal != 0.0) {
+	            int count = 0;
+	            for (int j = k + 1; j < maxColumn; j++) {
+	                if (rowK[j] != 0.0) {
+	                    nonZeroCols[count++] = j;
+	                }
+	            }
+
+	            for (int i = k + 1; i < maxRow; i++) {
+	                double[] rowI = LU[i];
+	                double lik = rowI[k];
+	                if (lik != 0.0) {
+	                    double mult = lik / pivotVal;
+	                    rowI[k] = mult;
+	                    for (int c = 0; c < count; c++) {
+	                        int j = nonZeroCols[c];
+	                        rowI[j] -= mult * rowK[j];
+	                    }
+	                }
+	            }
+	        }
+	    }
+	}
 
 /* ------------------------
    End of temporary code.
@@ -295,66 +332,87 @@ public class LUDecomposition implements java.io.Serializable {
    @exception  RuntimeException  Matrix is singular.
    */
 
-   public Matrix solve (Matrix B) {
-      if (B.getRowDimension() != m) {
-         throw new IllegalArgumentException("Matrix row dimensions must agree.");
-      }
-      if (!this.isNonsingular()) {
-         throw new RuntimeException("Matrix is singular.");
-      }
+   public Matrix solve(Matrix B) {
+	    if (B.getRowDimension() != n) {
+	        throw new IllegalArgumentException("Matrix row dimensions must agree.");
+	    }
+	    if (!this.isNonsingular()) {
+	        throw new RuntimeException("Matrix is singular.");
+	    }
 
-      // Copy right hand side with pivoting
-      int nx = B.getColumnDimension();
-      Matrix Xmat = B.getMatrix(piv,0,nx-1);
-      double[][] X = Xmat.getArray();
+	    int nx = B.getColumnDimension();
+	    Matrix Xmat = B.getMatrix(piv, 0, nx - 1);
+	    double[][] X = Xmat.getArray();
 
-      if (nx == 1) {
-         // Solve L*Y = B(piv,:)
-         for (int k = 0; k < n; k++) {
-            for (int i = k+1; i < n; i++) if (LU[i][k] != 0.0) {
-               X[i][0] -= X[k][0]*LU[i][k];
-            }
-         }
-         // Solve U*X = Y;
-         for (int k = n-1; k >= 0; k--) {
-            X[k][0] /= LU[k][k];
-            for (int i = 0; i < k; i++) if (LU[i][k] != 0.0) {
-               X[i][0] -= X[k][0]*LU[i][k];
-            }
-            // check result is finite
-            if (!Double.isFinite(X[k][0])) {
-               throw new RuntimeException("Solver failed.");
-            }
-         }
-      }
-      else {
-         // Solve L*Y = B(piv,:)
-         for (int k = 0; k < n; k++) {
-            for (int i = k+1; i < n; i++) if (LU[i][k] != 0.0) {
-               for (int j = 0; j < nx; j++) {
-                  X[i][j] -= X[k][j]*LU[i][k];
-               }
-            }
-         }
-         // Solve U*X = Y;
-         for (int k = n-1; k >= 0; k--) {
-            for (int j = 0; j < nx; j++) {
-               X[k][j] /= LU[k][k];
-            }
-            for (int i = 0; i < k; i++) if (LU[i][k] != 0.0) {
-               for (int j = 0; j < nx; j++) {
-                  X[i][j] -= X[k][j]*LU[i][k];
-               }
-            }
-            // check result is finite
-            for (int j = 0; j < nx; j++) {
-               if (!Double.isFinite(X[k][j])) {
-                  throw new RuntimeException("Solver failed.");
-               }
-            }
-         }
-      }
-      return Xmat;
-   }
+	    if (nx == 1) {
+	        // Forward substitution: Solve L * Y = B(piv, :)
+	        for (int k = 0; k < n - 1; k++) {
+	            double xk = X[k][0];
+	            if (xk != 0.0) {
+	                for (int i = k + 1; i < n; i++) {
+	                    double lik = LU[i][k];
+	                    if (lik != 0.0) {
+	                        X[i][0] -= xk * lik;
+	                    }
+	                }
+	            }
+	        }
+
+	        // Back substitution: Solve U * X = Y (row-major dot product)
+	        for (int i = n - 1; i >= 0; i--) {
+	            double[] rowU = LU[i];
+	            double sum = X[i][0];
+	            for (int j = i + 1; j < n; j++) {
+	                double uij = rowU[j];
+	                if (uij != 0.0) {
+	                    sum -= uij * X[j][0];
+	                }
+	            }
+	            double res = sum / rowU[i];
+	            if (!Double.isFinite(res)) {
+	                throw new RuntimeException("Solver failed.");
+	            }
+	            X[i][0] = res;
+	        }
+	    } else {
+	        // Multi-RHS Forward substitution: Solve L * Y = B(piv, :)
+	        for (int k = 0; k < n - 1; k++) {
+	            double[] xk = X[k];
+	            for (int i = k + 1; i < n; i++) {
+	                double lik = LU[i][k];
+	                if (lik != 0.0) {
+	                    double[] xi = X[i];
+	                    for (int j = 0; j < nx; j++) {
+	                        xi[j] -= xk[j] * lik;
+	                    }
+	                }
+	            }
+	        }
+
+	        // Multi-RHS Back substitution: Solve U * X = Y
+	        for (int k = n - 1; k >= 0; k--) {
+	            double[] xk = X[k];
+	            double invUkk = 1.0 / LU[k][k];
+	            for (int j = 0; j < nx; j++) {
+	                double val = xk[j] * invUkk;
+	                if (!Double.isFinite(val)) {
+	                    throw new RuntimeException("Solver failed.");
+	                }
+	                xk[j] = val;
+	            }
+
+	            for (int i = 0; i < k; i++) {
+	                double uik = LU[i][k];
+	                if (uik != 0.0) {
+	                    double[] xi = X[i];
+	                    for (int j = 0; j < nx; j++) {
+	                        xi[j] -= xk[j] * uik;
+	                    }
+	                }
+	            }
+	        }
+	    }
+	    return Xmat;
+	}
   private static final long serialVersionUID = 1;
 }
