@@ -86,7 +86,7 @@ public class TimeDependencyDialog extends Composite {
 				p.layout();
 			}
 		});
-		combo.setItems(new String[] {"Table", "Sine Function"});
+		combo.setItems(new String[] {"Table", "f(t) = sin(\u03A9\u22c5t + \u0394\u03C6)"});
 		combo.select(timeTable.getType().ordinal());
 		combo.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 3, 1));
 
@@ -139,13 +139,6 @@ public class TimeDependencyDialog extends Composite {
 		composite.setLayout(gl_composite);
 		
 		if (timeTable.getType() == Type.SINE_FUNCTION) {
-			Label lblFormula = new Label(composite, SWT.NONE);
-			lblFormula.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
-			lblFormula.setText("Load Factor:");
-			Label lblFormula_1 = new Label(composite, SWT.NONE);
-			lblFormula_1.setLayoutData(new GridData(SWT.LEFT, SWT.CENTER, true, false, 3, 1));
-			lblFormula_1.setText("f(t) = sin(\u03A9\u22c5t + \u0394\u03C6)");
-			
 			Label lblOmega = new Label(composite, SWT.NONE);
 			lblOmega.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
 			lblOmega.setText("\u03A9:");
