@@ -282,13 +282,13 @@ public class SolutionDialog extends Composite {
 					if (styledText.getText().isEmpty()) styledText.setText(Solution.log);
 					if (!Solution.errors.isEmpty()) {
 						String addString = "ERROR: ";
-						String errors = Solution.errors.trim().replaceAll("\n", "\n"+addString);
+						String errors = Solution.errors.trim().replace("\n", "\n"+addString);
 						errors = addString+errors+"\n";
 						styledText.append(errors);
 					}
 					if (!Solution.warnings.isEmpty()) {
 						String addString = "WARNING: ";
-						String warnings = Solution.warnings.trim().replaceAll("\n", "\n"+addString);
+						String warnings = Solution.warnings.trim().replace("\n", "\n"+addString);
 						warnings = addString+warnings+"\n";
 						styledText.append(warnings);
 					}
