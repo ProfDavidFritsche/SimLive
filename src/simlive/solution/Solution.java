@@ -563,7 +563,7 @@ public class Solution {
 			Matrix g = increment.getAssembledgMatrix(G, g_connect, g_contact, g_load).times(1.0/(timeStep*timeStep));
 			Matrix M_constr = constraintMethod.getConstrainedMatrix(M_global, G);
 			Matrix f_int = increment.assembleForceParallel(nDofs, u_global);
-			f_int = increment.addDampingForce(nDofs, f_int, u_global, v_global, dStiffElems, dMassElems);
+			f_int = increment.addDampingForce(nDofs, f_int, u_global, u_global.minus(u_global_old).times(1.0/timeStep), dStiffElems, dMassElems);
 			Matrix delta_f_constr = constraintMethod.getConstrainedRHS(f_ext.minus(f_int), new Matrix(nDofs, 1), G, g);
 			
 			Matrix a_constr = null;
@@ -594,11 +594,11 @@ public class Solution {
 			
 			if (i == 0) {
 				/* get u_global_old */
-				u_global_old = u_global.minus(v_global.times(timeStep)).plus(a_global.times(timeStep*timeStep));
+				u_global_old = u_global.minus(v_global.times(timeStep)).plus(a_global.times(timeStep*timeStep/2.0));
 			}
 			
 			Matrix u_global_new = a_global.times(timeStep*timeStep).plus(u_global.times(2.0)).minus(u_global_old);
-			v_global = u_global_new.minus(u_global).times(1.0/timeStep);
+			v_global = u_global_new.minus(u_global_old).times(1.0/(2.0*timeStep));
 			
 			Matrix G_onlyCoupling = increment.getAssembledGMatrix(nDofs, G_support.getEmptyCopy(), G_connect, G_contact, G_load.getEmptyCopy());
 			C_coupling_global = constraintMethod.getConstraintForce(new Matrix(nDofs, 1), a_constr, G_onlyCoupling, g);
