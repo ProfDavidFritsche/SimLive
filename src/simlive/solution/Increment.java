@@ -130,7 +130,7 @@ public class Increment {
 		return result;
 	}
 	
-	public Matrix addDampingForce(int nDofs, Matrix f_int, Matrix u_global, Matrix v_half, ArrayList<Element> dStiffElems, ArrayList<Element> dMassElems) {
+	public Matrix addDampingForce(int nDofs, Matrix f_int, Matrix u_global, Matrix v_global, ArrayList<Element> dStiffElems, ArrayList<Element> dMassElems) {
 		ArrayList<Node> nodes = solution.getRefModel().getNodes();
 		
 		Matrix[] f_stiff = new Matrix[dStiffElems.size()];
@@ -143,13 +143,13 @@ public class Increment {
 			else {
 				K_elem = element.getElementStiffness(nodes);
 			}
-			f_stiff[e] = K_elem.times(element.globalToLocalVector(v_half)).times(element.getStiffnessDamping());
+			f_stiff[e] = K_elem.times(element.globalToLocalVector(v_global)).times(element.getStiffnessDamping());
 	    });
 		Matrix[] f_mass = new Matrix[dMassElems.size()];
 		IntStream.range(0, dMassElems.size()).parallel().forEach(e -> {
 			Element element = dMassElems.get(e);
 			Matrix M_elem = element.M_elem;
-			f_mass[e] = M_elem.times(element.globalToLocalVector(v_half)).times(element.getMassDamping());
+			f_mass[e] = M_elem.times(element.globalToLocalVector(v_global)).times(element.getMassDamping());
 	    });
 		for (int e = 0; e < dStiffElems.size(); e++) {
 			f_int = dStiffElems.get(e).addLocalToGlobalMatrix(f_stiff[e], f_int);
