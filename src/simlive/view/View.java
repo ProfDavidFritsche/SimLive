@@ -208,7 +208,10 @@ public class View {
             @Override
             public void display(GLAutoDrawable drawable) {
             	if (!noRender) {
-            		render(drawable.getGL().getGL2(), canvas.getBounds().width, canvas.getBounds().height);
+            		Rectangle rect = canvas.getBounds();
+            		if (rect.height > 0) {
+            			render(drawable.getGL().getGL2(), rect.width, rect.height);
+            		}
 	                
             		SimLive.diagramArea.redraw();
 			        SimLive.diagramArea.update();
