@@ -104,6 +104,8 @@ import simlive.model.Step.GRAVITY;
 import simlive.postprocessing.ScalarPlot;
 import simlive.postprocessing.Post.Layer;
 
+import org.eclipse.swt.events.ControlAdapter;
+import org.eclipse.swt.events.ControlEvent;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
 
@@ -188,6 +190,14 @@ public class View {
 	
 	public View(GLWindow glWindow, NewtCanvasSWT canvas) {
 		View.glWindow = glWindow;
+		
+		canvas.addControlListener(new ControlAdapter() {
+		    @Override
+		    public void controlResized(ControlEvent e) {
+		        //fix if view is minimized
+		    	glWindow.setVisible(true);
+		    }
+		});
 		
 		glWindow.addGLEventListener(new GLEventListener() {
             @Override
