@@ -1232,7 +1232,7 @@ public class View {
             visibility.setMenu(menu1);
 		}
         ArrayList<Object> objects = SimLive.getModelTreeSelection();
-        if (SimLive.mode != Mode .RESULTS && objects.size() == 1 && selectedLabel == null && selectedMeasurement == null) {
+        if (SimLive.mode != Mode.RESULTS && SimLive.mode != Mode.SOLUTION && objects.size() == 1 && selectedLabel == null && selectedMeasurement == null) {
         	if ((objects.get(0) instanceof Support || objects.get(0) instanceof AbstractLoad) && selectedNodes.size() == 3) {
         		Matrix R = GeomUtility.getRotationMatrixByThreePoints(selectedNodes.get(0).getCoords(),
 						selectedNodes.get(1).getCoords(), selectedNodes.get(2).getCoords());
