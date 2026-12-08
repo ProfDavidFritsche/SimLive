@@ -233,7 +233,6 @@ public class SimLive {
 	public static NewtCanvasSWT canvas;
 	public static DiagramArea diagramArea;
 	
-	CTabFolder tabFolderModel;
 	public static Tree modelTree;
 	private ToolItem tltmUnits;
 	private ToolItem tltmUndo;
@@ -252,6 +251,7 @@ public class SimLive {
 	public static boolean toggleNonZeroEntries;
 	
 	private static SashForm sashForm, sashForm_1, sashForm_2, sashFormMatrixView;
+	private CTabFolder tabFolderModel;
 	private CTabFolder tabFolderMatrixView;
 	private CTabFolder tabFolderDiagram;
 	private CTabItem tbtmMatrixView;
