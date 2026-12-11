@@ -1325,9 +1325,10 @@ public class Model implements DeepEqualsInterface {
 				for (int n0 = 0; n0 < sets.get(s).getNodes().size(); n0++) {
 					int n = sets.get(s).getNodes().get(n0).getID();
 					if (neighbors[n] != null) {
-						double[][] points = new double[neighbors[n].length][];
+						double[][] points = new double[neighbors[n].length+1][];
+						points[0] = nodes.get(n).getCoords();
 						for (int i = 0; i < neighbors[n].length; i++) {
-							points[i] = nodes.get(neighbors[n][i]).getCoords();
+							points[i+1] = nodes.get(neighbors[n][i]).getCoords();
 						}
 						if (GeomUtility.arePointsCoplanar(points, SimLive.ZERO_TOL)) {
 							double x = 0;
