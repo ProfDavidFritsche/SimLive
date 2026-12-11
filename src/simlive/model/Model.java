@@ -1325,60 +1325,66 @@ public class Model implements DeepEqualsInterface {
 				for (int n0 = 0; n0 < sets.get(s).getNodes().size(); n0++) {
 					int n = sets.get(s).getNodes().get(n0).getID();
 					if (neighbors[n] != null) {
-						double x = 0;
-						double y = 0;
-						double z = 0;
+						double[][] points = new double[neighbors[n].length][];
 						for (int i = 0; i < neighbors[n].length; i++) {
-							x += nodes.get(neighbors[n][i]).getXCoord();
-							y += nodes.get(neighbors[n][i]).getYCoord();
-							z += nodes.get(neighbors[n][i]).getZCoord();
+							points[i] = nodes.get(neighbors[n][i]).getCoords();
 						}
-						int i1 = -1;
-						int i2 = -1;
-						for (int i = 0; i < neighbors[n].length; i++) {
-							if (SimLive.contains(SimLive.view.outlineEdge[n], neighbors[n][i]) ||
-								SimLive.contains(SimLive.view.outlineEdge[neighbors[n][i]], n) ||
-								SimLive.contains(SimLive.view.innerEdge[n], neighbors[n][i]) ||
-								SimLive.contains(SimLive.view.innerEdge[neighbors[n][i]], n) ||
-								SimLive.contains(SimLive.view.smoothEdge[n], neighbors[n][i]) ||
-								SimLive.contains(SimLive.view.smoothEdge[neighbors[n][i]], n)) {
-								if (i1 == -1) {
-									i1 = neighbors[n][i];
-								}
-								if (i2 == -1 && neighbors[n][i] != i1) {
-									i2 = neighbors[n][i];
+						if (GeomUtility.arePointsCoplanar(points, SimLive.ZERO_TOL)) {
+							double x = 0;
+							double y = 0;
+							double z = 0;
+							for (int i = 0; i < neighbors[n].length; i++) {
+								x += nodes.get(neighbors[n][i]).getXCoord();
+								y += nodes.get(neighbors[n][i]).getYCoord();
+								z += nodes.get(neighbors[n][i]).getZCoord();
+							}
+							int i1 = -1;
+							int i2 = -1;
+							for (int i = 0; i < neighbors[n].length; i++) {
+								if (SimLive.contains(SimLive.view.outlineEdge[n], neighbors[n][i]) ||
+									SimLive.contains(SimLive.view.outlineEdge[neighbors[n][i]], n) ||
+									SimLive.contains(SimLive.view.innerEdge[n], neighbors[n][i]) ||
+									SimLive.contains(SimLive.view.innerEdge[neighbors[n][i]], n) ||
+									SimLive.contains(SimLive.view.smoothEdge[n], neighbors[n][i]) ||
+									SimLive.contains(SimLive.view.smoothEdge[neighbors[n][i]], n)) {
+									if (i1 == -1) {
+										i1 = neighbors[n][i];
+									}
+									if (i2 == -1 && neighbors[n][i] != i1) {
+										i2 = neighbors[n][i];
+									}
 								}
 							}
-						}
-						
-						if (i1 != -1 && i2 != -1) {
-							double[] d = new double[3];
-							d[0] = nodes.get(i1).getXCoord()-nodes.get(i2).getXCoord();
-							d[1] = nodes.get(i1).getYCoord()-nodes.get(i2).getYCoord();
-							d[2] = nodes.get(i1).getZCoord()-nodes.get(i2).getZCoord();
-							double length = Math.sqrt(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]);
-							d[0] /= length;
-							d[1] /= length;
-							d[2] /= length;
-							double[] d0 = new double[3];
-							d0[0] = nodes.get(n).getXCoord()-nodes.get(i2).getXCoord();
-							d0[1] = nodes.get(n).getYCoord()-nodes.get(i2).getYCoord();
-							d0[2] = nodes.get(n).getZCoord()-nodes.get(i2).getZCoord();
-							double scal = d0[0]*d[0]+d0[1]*d[1]+d0[2]*d[2];
-							double[] vec = new double[3];
-							vec[0] = d0[0]-scal*d[0];
-							vec[1] = d0[1]-scal*d[1];
-							vec[2] = d0[2]-scal*d[2];
-							double[] dCur = new double[3];
-							dCur[0] = (nodes.get(i1).getXCoord()+nodes.get(i2).getXCoord())/2.0+vec[0];
-							dCur[1] = (nodes.get(i1).getYCoord()+nodes.get(i2).getYCoord())/2.0+vec[1];
-							dCur[2] = (nodes.get(i1).getZCoord()+nodes.get(i2).getZCoord())/2.0+vec[2];
-							nodes.get(n).setCoords(dCur);
-						}
-						else {
-							nodes.get(n).setXCoord(x/neighbors[n].length);
-							nodes.get(n).setYCoord(y/neighbors[n].length);
-							nodes.get(n).setZCoord(z/neighbors[n].length);
+							
+							if (i1 != -1 && i2 != -1) {
+								double[] d = new double[3];
+								d[0] = nodes.get(i1).getXCoord()-nodes.get(i2).getXCoord();
+								d[1] = nodes.get(i1).getYCoord()-nodes.get(i2).getYCoord();
+								d[2] = nodes.get(i1).getZCoord()-nodes.get(i2).getZCoord();
+								double length = Math.sqrt(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]);
+								d[0] /= length;
+								d[1] /= length;
+								d[2] /= length;
+								double[] d0 = new double[3];
+								d0[0] = nodes.get(n).getXCoord()-nodes.get(i2).getXCoord();
+								d0[1] = nodes.get(n).getYCoord()-nodes.get(i2).getYCoord();
+								d0[2] = nodes.get(n).getZCoord()-nodes.get(i2).getZCoord();
+								double scal = d0[0]*d[0]+d0[1]*d[1]+d0[2]*d[2];
+								double[] vec = new double[3];
+								vec[0] = d0[0]-scal*d[0];
+								vec[1] = d0[1]-scal*d[1];
+								vec[2] = d0[2]-scal*d[2];
+								double[] dCur = new double[3];
+								dCur[0] = (nodes.get(i1).getXCoord()+nodes.get(i2).getXCoord())/2.0+vec[0];
+								dCur[1] = (nodes.get(i1).getYCoord()+nodes.get(i2).getYCoord())/2.0+vec[1];
+								dCur[2] = (nodes.get(i1).getZCoord()+nodes.get(i2).getZCoord())/2.0+vec[2];
+								nodes.get(n).setCoords(dCur);
+							}
+							else {
+								nodes.get(n).setXCoord(x/neighbors[n].length);
+								nodes.get(n).setYCoord(y/neighbors[n].length);
+								nodes.get(n).setZCoord(z/neighbors[n].length);
+							}
 						}
 					}
 				}

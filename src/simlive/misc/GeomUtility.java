@@ -185,6 +185,73 @@ public abstract class GeomUtility {
 		}
 	}
 	
+	public static boolean arePointsCoplanar(double[][] points, double tolerance) {
+	    // Fewer than 4 points always lie on a common plane
+	    if (points == null || points.length < 4) {
+	        return true;
+	    }
+
+	    // 1. Define the first reference point P0
+	    double x0 = points[0][0];
+	    double y0 = points[0][1];
+	    double z0 = points[0][2];
+
+	    // 2. Find two additional points P1 and P2 that form a valid triangle (non-collinear)
+	    double nx = 0, ny = 0, nz = 0;
+	    boolean planeFound = false;
+
+	    for (int i = 1; i < points.length - 1 && !planeFound; i++) {
+	        double v1x = points[i][0] - x0;
+	        double v1y = points[i][1] - y0;
+	        double v1z = points[i][2] - z0;
+
+	        // Vector v1 must have a non-zero length
+	        double len1Sq = v1x * v1x + v1y * v1y + v1z * v1z;
+	        if (len1Sq < 1e-16) continue;
+
+	        for (int j = i + 1; j < points.length; j++) {
+	            double v2x = points[j][0] - x0;
+	            double v2y = points[j][1] - y0;
+	            double v2z = points[j][2] - z0;
+
+	            // Compute cross product v1 x v2
+	            double cx = v1y * v2z - v1z * v2y;
+	            double cy = v1z * v2x - v1x * v2z;
+	            double cz = v1x * v2y - v1y * v2x;
+	            double norm = Math.sqrt(cx * cx + cy * cy + cz * cz);
+
+	            // Check that v1 and v2 are not parallel (sine of angle > 1e-6)
+	            double len2Sq = v2x * v2x + v2y * v2y + v2z * v2z;
+	            if (len2Sq > 1e-16 && norm > 1e-6 * Math.sqrt(len1Sq * len2Sq)) {
+	                nx = cx / norm;
+	                ny = cy / norm;
+	                nz = cz / norm;
+	                planeFound = true;
+	                break;
+	            }
+	        }
+	    }
+
+	    // If all points lie on a single straight line, they are also coplanar
+	    if (!planeFound) {
+	        return true;
+	    }
+
+	    // 3. Check perpendicular distance of all points to the plane
+	    for (int i = 0; i < points.length; i++) {
+	        double dx = points[i][0] - x0;
+	        double dy = points[i][1] - y0;
+	        double dz = points[i][2] - z0;
+
+	        double distance = Math.abs(dx * nx + dy * ny + dz * nz);
+	        if (distance > tolerance) {
+	            return false; // Point deviates too far from the plane
+	        }
+	    }
+
+	    return true;
+	}
+	
 	public static double getAreaOfPolygon(double[][] points) {
 		double area = points[points.length-1][0]*points[0][1]-
 				      points[points.length-1][1]*points[0][0];			
