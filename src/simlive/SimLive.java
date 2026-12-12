@@ -100,6 +100,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import javax.xml.XMLConstants;
+import javax.xml.transform.stream.StreamSource;
+import javax.xml.validation.Schema;
+import javax.xml.validation.SchemaFactory;
+import javax.xml.validation.Validator;
+
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.graphics.Cursor;
 import org.eclipse.swt.graphics.Font;
@@ -462,8 +468,19 @@ public class SimLive {
 							Mode oldMode = mode;
 							mode = Mode.NONE;
 							freezeGUI(true);
-							if (!newFile(fileDialog.getFilterPath()+
-									System.getProperty("file.separator")+fileDialog.getFileName())) {
+							try (InputStream xsdStream = SimLive.class.getResourceAsStream("schema.xsd")) {
+							    
+							    SchemaFactory factory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+							    Schema schema = factory.newSchema(new StreamSource(xsdStream));
+							    Validator validator = schema.newValidator();
+
+							    File xmlFile = new File(fileDialog.getFilterPath(), fileDialog.getFileName());
+							    validator.validate(new StreamSource(xmlFile));
+							    
+							    newFile(fileDialog.getFilterPath()+
+										System.getProperty("file.separator")+fileDialog.getFileName());
+							    
+							} catch (Exception exception) {
 								model = oldModel;
 								model.settings = oldSettings;
 								Model.twoDimensional = oldTwoDimensional;
@@ -471,7 +488,7 @@ public class SimLive {
 						        
 								MessageBox messageBox = new MessageBox(shell, SWT.ERROR);
 								messageBox.setText("Error");
-						        messageBox.setMessage("Error reading from file.");
+						        messageBox.setMessage(exception.getMessage());
 						        messageBox.open();
 							}
 							freezeGUI(false);

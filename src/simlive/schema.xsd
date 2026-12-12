@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <xs:complexType name="ElementSetType">
+    <xs:all>
+      <xs:element name="spurGearValues" minOccurs="0" maxOccurs="1">
+        <xs:complexType>
+          <xs:attribute name="pressureAngle" type="xs:double" use="required"/>
+          <xs:attribute name="module" type="xs:double" use="required"/>
+          <xs:attribute name="pitchRadius" type="xs:double" use="required"/>
+          <xs:attribute name="isInternal" type="xs:boolean" use="required"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="elements" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="element" type="IndexRefType" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="sets" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="set" type="ElementSetType" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:all>
+    <xs:attribute name="type" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="BASIC"/>
+          <xs:enumeration value="COMPOSITE"/>
+          <xs:enumeration value="CIRCULAR"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="view" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="DEFAULT"/>
+          <xs:enumeration value="HIDDEN"/>
+          <xs:enumeration value="PINNED"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="SubTreeType">
+    <xs:sequence>
+      <xs:element name="subTree" type="SubTreeType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="nrVertices" type="xs:nonNegativeInteger" use="required"/>
+    <xs:attribute name="nrFacets" type="xs:nonNegativeInteger" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="Vector3DType">
+    <xs:attribute name="x" type="xs:double" use="required"/>
+    <xs:attribute name="y" type="xs:double" use="required"/>
+    <xs:attribute name="z" type="xs:double" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="BoolVector3DType">
+    <xs:attribute name="x" type="xs:boolean" use="required"/>
+    <xs:attribute name="y" type="xs:boolean" use="required"/>
+    <xs:attribute name="z" type="xs:boolean" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="IndexRefType">
+    <xs:attribute name="ID" type="xs:nonNegativeInteger" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="TimeTableType">
+    <xs:sequence>
+      <xs:element name="row" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="time" type="xs:double" use="required"/>
+          <xs:attribute name="factor" type="xs:double" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="type" use="optional">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="TABLE"/>
+          <xs:enumeration value="SINE_FUNCTION"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="omega" type="xs:double" use="optional"/>
+    <xs:attribute name="phaseShift" type="xs:double" use="optional"/>
+    <xs:attribute name="start" type="xs:double" use="optional"/>
+    <xs:attribute name="end" type="xs:double" use="optional"/>
+  </xs:complexType>
+
+  <xs:element name="root">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="model">
+          <xs:complexType>
+            <xs:all>
+
+              <xs:element name="nodes">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="node" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="xCoord" type="xs:double" use="required"/>
+                        <xs:attribute name="yCoord" type="xs:double" use="required"/>
+                        <xs:attribute name="zCoord" type="xs:double" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="elements">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="element" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="secondAxis" type="Vector3DType" minOccurs="0"/>
+                        </xs:sequence>
+                        <xs:attribute name="type" use="required">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="ROD"/>
+                              <xs:enumeration value="SPRING"/>
+                              <xs:enumeration value="BEAM"/>
+                              <xs:enumeration value="TRI"/>
+                              <xs:enumeration value="QUAD"/>
+                              <xs:enumeration value="POINT_MASS"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="stiffnessDamping" type="xs:double" use="required"/>
+                        <xs:attribute name="massDamping" type="xs:double" use="required"/>
+                        <xs:attribute name="node0" type="xs:nonNegativeInteger" use="required"/>
+                        <xs:attribute name="node1" type="xs:nonNegativeInteger" use="optional"/>
+                        <xs:attribute name="node2" type="xs:nonNegativeInteger" use="optional"/>
+                        <xs:attribute name="node3" type="xs:nonNegativeInteger" use="optional"/>
+                        <xs:attribute name="materialID" type="xs:nonNegativeInteger" use="optional"/>
+                        <xs:attribute name="sectionID" type="xs:nonNegativeInteger" use="optional"/>
+                        <xs:attribute name="stiffness" type="xs:double" use="optional"/>
+                        <xs:attribute name="thickness" type="xs:double" use="optional"/>
+                        <xs:attribute name="mass" type="xs:double" use="optional"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="sets">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="set" type="ElementSetType" minOccurs="0" maxOccurs="unbounded"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="parts3d">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="part3d" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:all>
+                          <xs:element name="vertices">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="vertex" type="Vector3DType" minOccurs="0" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="facets">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="facet" minOccurs="0" maxOccurs="unbounded">
+                                  <xs:complexType>
+                                    <xs:attribute name="ID0" type="xs:nonNegativeInteger" use="required"/>
+                                    <xs:attribute name="ID1" type="xs:nonNegativeInteger" use="required"/>
+                                    <xs:attribute name="ID2" type="xs:nonNegativeInteger" use="required"/>
+                                    <xs:attribute name="colorID" type="xs:nonNegativeInteger" use="required"/>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="subTree" type="SubTreeType"/>
+                        </xs:all>
+                        <xs:attribute name="render" use="required">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="FILL"/>
+                              <xs:enumeration value="FILL_AND_WIREFRAME"/>
+                              <xs:enumeration value="WIREFRAME"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="doubleSided" type="xs:boolean" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="part3dColors">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="part3dColor" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:all>
+                          <xs:element name="Kd">
+                            <xs:complexType>
+                              <xs:attribute name="red" type="xs:double" use="required"/>
+                              <xs:attribute name="green" type="xs:double" use="required"/>
+                              <xs:attribute name="blue" type="xs:double" use="required"/>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="Ks">
+                            <xs:complexType>
+                              <xs:attribute name="red" type="xs:double" use="required"/>
+                              <xs:attribute name="green" type="xs:double" use="required"/>
+                              <xs:attribute name="blue" type="xs:double" use="required"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:all>
+                        <xs:attribute name="shininess" type="xs:double" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="supports">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="support" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:all>
+                          <xs:element name="axis" type="Vector3DType"/>
+                          <xs:element name="isFixedDisp" type="BoolVector3DType"/>
+                          <xs:element name="isFixedRot" type="BoolVector3DType"/>
+                          <xs:element name="nodes">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="node" type="IndexRefType" minOccurs="0" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:all>
+                        <xs:attribute name="name" type="xs:string" use="required"/>
+                        <xs:attribute name="isShifted" type="xs:boolean" use="required"/>
+                        <xs:attribute name="angle" type="xs:double" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="loads">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="load" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:all>
+                          <xs:element name="axis" type="Vector3DType"/>
+                          <xs:element name="force" type="Vector3DType"/>
+                          <xs:element name="moment" type="Vector3DType"/>
+                          <xs:element name="isDisp" type="BoolVector3DType"/>
+                          <xs:element name="disp" type="Vector3DType"/>
+                          <xs:element name="isRotation" type="BoolVector3DType"/>
+                          <xs:element name="rotation" type="Vector3DType"/>
+                          <xs:element name="timeTable" type="TimeTableType"/>
+                          <xs:element name="nodes">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="node" type="IndexRefType" minOccurs="0" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:all>
+                        <xs:attribute name="name" type="xs:string" use="required"/>
+                        <xs:attribute name="isShifted" type="xs:boolean" use="required"/>
+                        <xs:attribute name="type" use="required">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="FORCE"/>
+                              <xs:enumeration value="DISPLACEMENT"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="angle" type="xs:double" use="required"/>
+                        <xs:attribute name="referenceNode" type="xs:integer" use="optional"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="distributedLoads">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="distributedLoad" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:all>
+                          <xs:element name="axis" type="Vector3DType"/>
+                          <xs:element name="sets">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="set" type="ElementSetType" minOccurs="0" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="timeTable" type="TimeTableType"/>
+                        </xs:all>
+                        <xs:attribute name="name" type="xs:string" use="required"/>
+                        <xs:attribute name="isShifted" type="xs:boolean" use="required"/>
+                        <xs:attribute name="angle" type="xs:double" use="required"/>
+                        <xs:attribute name="isLocalSysAligned" type="xs:boolean" use="required"/>
+                        <xs:attribute name="xDirStartValue" type="xs:double" use="required"/>
+                        <xs:attribute name="xDirEndValue" type="xs:double" use="required"/>
+                        <xs:attribute name="yDirStartValue" type="xs:double" use="required"/>
+                        <xs:attribute name="yDirEndValue" type="xs:double" use="required"/>
+                        <xs:attribute name="zDirStartValue" type="xs:double" use="required"/>
+                        <xs:attribute name="zDirEndValue" type="xs:double" use="required"/>
+                        <xs:attribute name="referenceNode" type="xs:integer" use="optional"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="connectors">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="connector" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="name" type="xs:string" use="required"/>
+                        <xs:attribute name="xCoord" type="xs:double" use="required"/>
+                        <xs:attribute name="yCoord" type="xs:double" use="required"/>
+                        <xs:attribute name="zCoord" type="xs:double" use="required"/>
+                        <xs:attribute name="set0ID" type="xs:nonNegativeInteger" use="required"/>
+                        <xs:attribute name="set1ID" type="xs:nonNegativeInteger" use="required"/>
+                        <xs:attribute name="type" use="required">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="SPHERICAL"/>
+                              <xs:enumeration value="FIXED"/>
+                              <xs:enumeration value="REVOLUTE"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="connectors3d">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="connector3d" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:all>
+                          <xs:element name="parts3d">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="part3d" type="IndexRefType" minOccurs="0" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="sets">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="set" type="IndexRefType" minOccurs="0" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:all>
+                        <xs:attribute name="name" type="xs:string" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="contactPairs">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="contactPair" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:all>
+                          <xs:element name="slaveNodes">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="node" type="IndexRefType" minOccurs="0" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="masterSets">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="set" type="IndexRefType" minOccurs="0" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="edges" minOccurs="0">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="edge" minOccurs="0" maxOccurs="unbounded">
+                                  <xs:complexType>
+                                    <xs:attribute name="id" type="xs:nonNegativeInteger" use="required"/>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:all>
+                        <xs:attribute name="name" type="xs:string" use="required"/>
+                        <xs:attribute name="switchContactSide" type="xs:boolean" use="required"/>
+                        <xs:attribute name="isMaxPenetration" type="xs:boolean" use="required"/>
+                        <xs:attribute name="maxPenetration" type="xs:double" use="required"/>
+                        <xs:attribute name="frictionCoefficient" type="xs:double" use="required"/>
+                        <xs:attribute name="noSeparation" type="xs:boolean" use="required"/>
+                        <xs:attribute name="type" use="required">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="DEFORMABLE_DEFORMABLE"/>
+                              <xs:enumeration value="RIGID_DEFORMABLE"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="materials">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="material" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="name" type="xs:string" use="required"/>
+                        <xs:attribute name="density" type="xs:double" use="required"/>
+                        <xs:attribute name="youngsModulus" type="xs:double" use="required"/>
+                        <xs:attribute name="poissonsRatio" type="xs:double" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="sections">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="section" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:all>
+                          <xs:element name="shape">
+                            <xs:complexType>
+                              <xs:attribute name="type" use="required">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string">
+                                    <xs:enumeration value="RECTANGLE"/>
+                                    <xs:enumeration value="HOLLOW_RECTANGLE"/>
+                                    <xs:enumeration value="CIRCLE"/>
+                                    <xs:enumeration value="HOLLOW_CIRCLE"/>
+                                    <xs:enumeration value="DIRECT_INPUT"/>
+                                  </xs:restriction>
+                                </xs:simpleType>
+                              </xs:attribute>
+                              <xs:attribute name="width" type="xs:double" use="required"/>
+                              <xs:attribute name="height" type="xs:double" use="required"/>
+                              <xs:attribute name="diameter" type="xs:double" use="required"/>
+                              <xs:attribute name="thickness" type="xs:double" use="required"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:all>
+                        <xs:attribute name="area" type="xs:double" use="required"/>
+                        <xs:attribute name="Iy" type="xs:double" use="required"/>
+                        <xs:attribute name="Iz" type="xs:double" use="required"/>
+                        <xs:attribute name="It" type="xs:double" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="steps">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="step" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="name" type="xs:string" use="required"/>
+                        <xs:attribute name="type" use="required">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="MECHANICAL_STATIC"/>
+                              <xs:enumeration value="EXPLICIT_DYNAMIC"/>
+                              <xs:enumeration value="MODAL_ANALYSIS"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="duration" type="xs:double" use="required"/>
+                        <xs:attribute name="nIncrements" type="xs:positiveInteger" use="required"/>
+                        <xs:attribute name="maxIterations" type="xs:positiveInteger" use="required"/>
+                        <xs:attribute name="gravity" use="required">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="NO_GRAVITY"/>
+                              <xs:enumeration value="X_DIR"/>
+                              <xs:enumeration value="Y_DIR"/>
+                              <xs:enumeration value="Z_DIR"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="gValue" type="xs:double" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element name="settings">
+                <xs:complexType>
+                  <xs:attribute name="newPartType" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="ROD"/>
+                        <xs:enumeration value="SPRING"/>
+                        <xs:enumeration value="BEAM"/>
+                        <xs:enumeration value="TRI"/>
+                        <xs:enumeration value="QUAD"/>
+                        <xs:enumeration value="RECTANGULAR"/>
+                        <xs:enumeration value="CIRCULAR"/>
+                        <xs:enumeration value="TRIANGULAR"/>
+                        <xs:enumeration value="SPUR_GEAR"/>
+                        <xs:enumeration value="POINT_MASS"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="module" type="xs:double" use="required"/>
+                  <xs:attribute name="pressureAngle" type="xs:double" use="required"/>
+                  <xs:attribute name="constraintType" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="LAGRANGE_MULTIPLIERS"/>
+                        <xs:enumeration value="PENALTY_METHOD"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="penaltyFactor" type="xs:double" use="required"/>
+                  <xs:attribute name="isReorderNodes" type="xs:boolean" use="required"/>
+                  <xs:attribute name="isLargeDisplacement" type="xs:boolean" use="required"/>
+                  <xs:attribute name="isWriteMatrixView" type="xs:boolean" use="required"/>
+                  <xs:attribute name="unitSystem" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="t_mm_s_N"/>
+                        <xs:enumeration value="t_m_s_kN"/>
+                        <xs:enumeration value="kg_m_s_N"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="meshSize" type="xs:double" use="required"/>
+                  <xs:attribute name="meshCount" type="xs:positiveInteger" use="required"/>
+                  <xs:attribute name="isShowAxes" type="xs:boolean" use="required"/>
+                  <xs:attribute name="isShowGrid" type="xs:boolean" use="required"/>
+                  <xs:attribute name="isShowScale" type="xs:boolean" use="required"/>
+                  <xs:attribute name="isShowOrientations" type="xs:boolean" use="required"/>
+                  <xs:attribute name="isShowNodes" type="xs:boolean" use="required"/>
+                  <xs:attribute name="isShowEdges" type="xs:boolean" use="required"/>
+                  <xs:attribute name="isShowSections" type="xs:boolean" use="required"/>
+                  <xs:attribute name="isShowSupports" type="xs:boolean" use="required"/>
+                  <xs:attribute name="isShowLoads" type="xs:boolean" use="required"/>
+                </xs:complexType>
+              </xs:element>
+
+            </xs:all>
+            <xs:attribute name="twoDimensional" type="xs:boolean" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="solution" minOccurs="0">
+          <xs:complexType mixed="true">
+            <xs:sequence>
+              <xs:any processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:anyAttribute processContents="skip"/>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:all>
+      <xs:attribute name="application" type="xs:string" fixed="SimLive" use="required"/>
+      <xs:attribute name="version" type="xs:string" fixed="V1.0" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
