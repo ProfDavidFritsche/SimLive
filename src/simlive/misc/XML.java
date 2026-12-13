@@ -739,11 +739,9 @@ public class XML {
 				
 				for (int j = 0; j < listSets.length; j++) {
 					org.jdom.Element XMLdistributedLoadSet = (org.jdom.Element) listSets[j];
-					Set.Type type = Set.Type.valueOf(getStringAttribute(XMLdistributedLoadSet, "type"));
-					Set set = new Set(type);
-					getSubSets(XMLdistributedLoadSet, set);
-					sets.add(SimLive.model.getSetByElementsRecursive(SimLive.model.getSets(), set.getElements()));
-				}				
+					Element startElement = SimLive.model.getElements().get(getIntegerAttribute(XMLdistributedLoadSet, "startElementID"));
+					sets.add(SimLive.model.getSetByStartElementRecursive(SimLive.model.getSets(), startElement));
+				}
 				
 				double angle = getDoubleAttribute(XMLdistributedLoad, "angle");
 				org.jdom.Element XMLaxis = XMLdistributedLoad.getChild("axis");
@@ -1298,9 +1296,9 @@ public class XML {
 								
 				org.jdom.Element XMLdistributedLoadSets = new org.jdom.Element("sets");
 				for (int s = 0; s < distributedLoad.getElementSets().size(); s++) {
-					Set set = distributedLoad.getElementSets().get(s);
+					Set elementSet = distributedLoad.getElementSets().get(s);
 					org.jdom.Element XMLdistributedLoadSet = new org.jdom.Element("set");
-					setSubSets(XMLdistributedLoadSet, set);
+					setIntegerAttribute(XMLdistributedLoadSet, "startElementID", elementSet.getElements().get(0).getID());
 					XMLdistributedLoadSets.addContent(XMLdistributedLoadSet);					
 				}
 				XMLdistributedLoad.addContent(XMLdistributedLoadSets);

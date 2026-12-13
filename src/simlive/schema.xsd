@@ -305,13 +305,17 @@
                       <xs:complexType>
                         <xs:all>
                           <xs:element name="axis" type="Vector3DType"/>
-                          <xs:element name="sets">
-                            <xs:complexType>
-                              <xs:sequence>
-                                <xs:element name="set" type="ElementSetType" minOccurs="0" maxOccurs="unbounded"/>
-                              </xs:sequence>
-                            </xs:complexType>
-                          </xs:element>
+                            <xs:element name="sets">
+                              <xs:complexType>
+                                <xs:sequence>
+                                  <xs:element name="set" minOccurs="0" maxOccurs="unbounded">
+                                    <xs:complexType>
+                                      <xs:attribute name="startElementID" type="xs:nonNegativeInteger" use="required"/>
+                                    </xs:complexType>
+                                  </xs:element>
+                                </xs:sequence>
+                              </xs:complexType>
+                            </xs:element>
                           <xs:element name="timeTable" type="TimeTableType"/>
                         </xs:all>
                         <xs:attribute name="name" type="xs:string" use="required"/>

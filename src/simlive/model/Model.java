@@ -1961,12 +1961,14 @@ public class Model implements DeepEqualsInterface {
 		return null;
 	}
 	
-	public Set getSetByElementsRecursive(ArrayList<Set> sets, ArrayList<Element> elements) {
+	public Set getSetByStartElementRecursive(ArrayList<Set> sets, Element startElement) {
 		for (int s = 0; s < sets.size(); s++) {
-			if (SimLive.deepEquals(sets.get(s).getElements(), elements, Result.EQUAL) == Result.EQUAL) {
-				return sets.get(s);
+			if (sets.get(s).getType() == Set.Type.BASIC) {
+				if (sets.get(s).getElements().get(0).deepEquals(startElement, Result.EQUAL) == Result.EQUAL) {
+					return sets.get(s);
+				}
 			}
-			Set subSet = getSetByElementsRecursive(sets.get(s).getSets(), elements);
+			Set subSet = getSetByStartElementRecursive(sets.get(s).getSets(), startElement);
 			if (subSet != null) {
 				return subSet;
 			}

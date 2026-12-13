@@ -29,8 +29,8 @@ public class DistributedLoad extends AbstractLoad implements DeepEqualsInterface
 	public DistributedLoad clone(Model model) {
 		DistributedLoad distributedLoad = new DistributedLoad();
 		for (int i = 0; i < this.elementSets.size(); i++) {
-			distributedLoad.elementSets.add(model.getSetByElementsRecursive(model.getSets(),
-					this.elementSets.get(i).getElements()));
+			distributedLoad.elementSets.add(model.getSetByStartElementRecursive(model.getSets(),
+					this.elementSets.get(i).getElements().get(0)));
 		}
 		distributedLoad.startValues = Arrays.copyOf(this.startValues, 3);
 		distributedLoad.endValues = Arrays.copyOf(this.endValues, 3);
