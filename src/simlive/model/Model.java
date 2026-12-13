@@ -1964,7 +1964,7 @@ public class Model implements DeepEqualsInterface {
 	public Set getSetByStartElementRecursive(ArrayList<Set> sets, Element startElement) {
 		for (int s = 0; s < sets.size(); s++) {
 			if (sets.get(s).getType() == Set.Type.BASIC) {
-				if (sets.get(s).getElements().get(0).deepEquals(startElement, Result.EQUAL) == Result.EQUAL) {
+				if (sets.get(s).getElements().get(0) == startElement) {
 					return sets.get(s);
 				}
 			}
