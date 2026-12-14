@@ -6135,8 +6135,9 @@ public class View {
 		    		Matrix u_global = SimLive.post.getPostIncrement().get_u_global();
 		    		int id = SimLive.post.getSolution().getDofOfNodeID(load.referenceNode.getID());
 		    		Matrix rot = u_global.getMatrix(id+3, id+5, 0, 0);
-		    		double factor = rot.normF();
-		    		if (factor > 0) factor = Math.atan(scaling*Math.tan(factor))/factor;
+		    		double psi = rot.normF();
+		    		double factor = (!SimLive.model.settings.isLargeDisplacement && psi > 0) 
+		    		    ? Math.atan(scaling * Math.tan(psi)) / psi : scaling;
 		    		R = R.times(Beam.rotationMatrixFromAngles(rot.times(factor)).transpose());
 		    	}
 		    	double[] RR = getArrayFromRotationMatrix(R, false);
@@ -6339,8 +6340,9 @@ public class View {
 				    		Matrix u_global = SimLive.post.getPostIncrement().get_u_global();
 				    		int id = SimLive.post.getSolution().getDofOfNodeID(distributedLoad.referenceNode.getID());
 				    		Matrix rot = u_global.getMatrix(id+3, id+5, 0, 0);
-				    		double factor = rot.normF();
-				    		if (factor > 0) factor = Math.atan(scaling*Math.tan(factor))/factor;
+				    		double psi = rot.normF();
+				    		double factor = (!SimLive.model.settings.isLargeDisplacement && psi > 0) 
+				    		    ? Math.atan(scaling * Math.tan(psi)) / psi : scaling;
 					    	R = R.times(Beam.rotationMatrixFromAngles(rot.times(factor)).transpose());
 				    	}
 						double[] RR = getArrayFromRotationMatrix(R, false);
