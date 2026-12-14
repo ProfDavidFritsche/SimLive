@@ -6137,7 +6137,7 @@ public class View {
 		    		Matrix rot = u_global.getMatrix(id+3, id+5, 0, 0);
 		    		double factor = scaling, psi;
 		    		if (!SimLive.model.settings.isLargeDisplacement && (psi = rot.normF()) > 0) {
-		    		    factor = Math.atan(scaling * Math.tan(psi)) / psi;
+		    		    factor = Math.atan(scaling * psi) / psi;
 		    		}
 		    		R = R.times(Beam.rotationMatrixFromAngles(rot.times(factor)).transpose());
 		    	}
@@ -6343,7 +6343,7 @@ public class View {
 				    		Matrix rot = u_global.getMatrix(id+3, id+5, 0, 0);
 				    		double factor = scaling, psi;
 				    		if (!SimLive.model.settings.isLargeDisplacement && (psi = rot.normF()) > 0) {
-				    		    factor = Math.atan(scaling * Math.tan(psi)) / psi;
+				    		    factor = Math.atan(scaling * psi) / psi;
 				    		}
 					    	R = R.times(Beam.rotationMatrixFromAngles(rot.times(factor)).transpose());
 				    	}
