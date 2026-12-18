@@ -438,18 +438,18 @@ public class Model implements DeepEqualsInterface {
 		return true;
 	}
 	
-	public boolean haveElementsSameStiffnessDamping(ArrayList<Element> elementSet) {
+	public boolean haveElementsSameBetaValue(ArrayList<Element> elementSet) {
 		for (int elem = 1; elem < elementSet.size(); elem++) {
-			if (elementSet.get(elem).getStiffnessDamping() != elementSet.get(0).getStiffnessDamping()) {
+			if (elementSet.get(elem).getBetaValue() != elementSet.get(0).getBetaValue()) {
 				return false;
 			}
 		}
 		return true;
 	}
 	
-	public boolean haveElementsSameMassDamping(ArrayList<Element> elementSet) {
+	public boolean haveElementsSameAlphaValue(ArrayList<Element> elementSet) {
 		for (int elem = 1; elem < elementSet.size(); elem++) {
-			if (elementSet.get(elem).getMassDamping() != elementSet.get(0).getMassDamping()) {
+			if (elementSet.get(elem).getAlphaValue() != elementSet.get(0).getAlphaValue()) {
 				return false;
 			}
 		}

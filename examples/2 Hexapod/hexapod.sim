@@ -161,382 +161,382 @@
       <node xCoord="-252.19099764656374" yCoord="132.3974596215561" zCoord="59.0" />
     </nodes>
     <elements>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="3" node1="1" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="3" node1="1" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844386" y="0.5000000000000001" z="-1.0605752387249068E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="1" node1="0" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="1" node1="0" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844386" y="0.5000000000000001" z="-1.0605752387249068E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="1" node1="2" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="1" node1="2" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844386" y="0.5000000000000001" z="-1.0605752387249068E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="25" node1="26" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="25" node1="26" materialID="0" sectionID="0">
         <secondAxis x="-0.5000000000000001" y="-0.8660254037844386" z="-6.123233995736767E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="26" node1="27" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="26" node1="27" materialID="0" sectionID="0">
         <secondAxis x="-0.5000000000000001" y="-0.8660254037844386" z="-6.123233995736767E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="26" node1="28" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="26" node1="28" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999994" y="0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="26" node1="29" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="26" node1="29" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999994" y="0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="31" node1="30" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="31" node1="30" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999994" y="0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="31" node1="33" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="31" node1="33" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999994" y="0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="31" node1="32" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="31" node1="32" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999994" y="0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="34" node1="35" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="34" node1="35" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999994" y="0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="39" node1="38" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="39" node1="38" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="39" node1="40" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="39" node1="40" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="39" node1="41" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="39" node1="41" materialID="0" sectionID="0">
         <secondAxis x="-1.0" y="0.0" z="-1.2246467991473532E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="39" node1="42" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="39" node1="42" materialID="0" sectionID="0">
         <secondAxis x="-1.0" y="0.0" z="-1.2246467991473532E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="35" node1="36" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="35" node1="36" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999994" y="0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="35" node1="37" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="35" node1="37" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999994" y="0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="44" node1="43" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="44" node1="43" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="44" node1="46" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="44" node1="46" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="44" node1="45" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="44" node1="45" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="6" node1="11" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="6" node1="11" materialID="0" sectionID="0">
         <secondAxis x="4.294094195409097E-17" y="0.4999999999999997" z="0.8660254037844392" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="11" node1="17" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="11" node1="17" materialID="0" sectionID="0">
         <secondAxis x="4.294094195409097E-17" y="0.4999999999999997" z="0.8660254037844392" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="11" node1="18" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="11" node1="18" materialID="0" sectionID="0">
         <secondAxis x="4.294094195409097E-17" y="0.4999999999999997" z="0.8660254037844392" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="64" node1="65" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="64" node1="65" materialID="0" sectionID="0">
         <secondAxis x="1.2478395683124036E-16" y="-0.8660254037844389" z="0.4999999999999998" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="65" node1="66" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="65" node1="66" materialID="0" sectionID="0">
         <secondAxis x="1.2478395683124036E-16" y="-0.8660254037844389" z="0.4999999999999998" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="65" node1="67" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="65" node1="67" materialID="0" sectionID="0">
         <secondAxis x="-1.2478395683124034E-16" y="0.866025403784439" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="65" node1="68" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="65" node1="68" materialID="0" sectionID="0">
         <secondAxis x="-1.2478395683124034E-16" y="0.866025403784439" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="61" node1="62" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="61" node1="62" materialID="0" sectionID="0">
         <secondAxis x="-1.2478395683124034E-16" y="0.866025403784439" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="61" node1="63" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="61" node1="63" materialID="0" sectionID="0">
         <secondAxis x="-1.2478395683124034E-16" y="0.866025403784439" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="61" node1="60" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="61" node1="60" materialID="0" sectionID="0">
         <secondAxis x="-1.2478395683124034E-16" y="0.866025403784439" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="56" node1="57" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="56" node1="57" materialID="0" sectionID="0">
         <secondAxis x="-1.2478395683124034E-16" y="0.866025403784439" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="52" node1="53" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="52" node1="53" materialID="0" sectionID="0">
         <secondAxis x="-8.659560562354937E-17" y="1.0" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="52" node1="54" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="52" node1="54" materialID="0" sectionID="0">
         <secondAxis x="-8.659560562354937E-17" y="1.0" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="52" node1="55" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="52" node1="55" materialID="0" sectionID="0">
         <secondAxis x="9.957992501029596E-17" y="-4.539896453677553E-16" z="1.0000000000000002" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="52" node1="51" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="52" node1="51" materialID="0" sectionID="0">
         <secondAxis x="9.957992501029596E-17" y="-4.539896453677553E-16" z="1.0000000000000002" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="57" node1="58" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="57" node1="58" materialID="0" sectionID="0">
         <secondAxis x="-1.2478395683124034E-16" y="0.866025403784439" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="57" node1="59" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="57" node1="59" materialID="0" sectionID="0">
         <secondAxis x="-1.2478395683124034E-16" y="0.866025403784439" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="48" node1="50" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="48" node1="50" materialID="0" sectionID="0">
         <secondAxis x="-8.659560562354937E-17" y="1.0" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="48" node1="47" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="48" node1="47" materialID="0" sectionID="0">
         <secondAxis x="-8.659560562354937E-17" y="1.0" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="48" node1="49" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="48" node1="49" materialID="0" sectionID="0">
         <secondAxis x="-8.659560562354937E-17" y="1.0" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="7" node1="12" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="7" node1="12" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844388" y="0.4999999999999995" z="-1.0605752387249068E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="12" node1="19" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="12" node1="19" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844388" y="0.4999999999999995" z="-1.0605752387249068E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="12" node1="20" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="12" node1="20" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844388" y="0.4999999999999995" z="-1.0605752387249068E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="78" node1="79" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="78" node1="79" materialID="0" sectionID="0">
         <secondAxis x="-0.4999999999999995" y="0.8660254037844388" z="-6.123233995736767E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="79" node1="80" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="79" node1="80" materialID="0" sectionID="0">
         <secondAxis x="-0.4999999999999995" y="0.8660254037844388" z="-6.123233995736767E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="79" node1="81" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="79" node1="81" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="79" node1="82" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="79" node1="82" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="84" node1="83" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="84" node1="83" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999967" y="-0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="84" node1="85" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="84" node1="85" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999967" y="-0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="84" node1="86" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="84" node1="86" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999967" y="-0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="76" node1="75" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="76" node1="75" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999967" y="-0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="70" node1="71" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="70" node1="71" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844384" y="-0.5000000000000003" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="70" node1="69" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="70" node1="69" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844384" y="-0.5000000000000003" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="70" node1="72" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="70" node1="72" materialID="0" sectionID="0">
         <secondAxis x="0.5000000000000003" y="0.8660254037844384" z="-1.2246467991473532E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="70" node1="73" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="70" node1="73" materialID="0" sectionID="0">
         <secondAxis x="0.5000000000000003" y="0.8660254037844384" z="-1.2246467991473532E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="75" node1="77" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="75" node1="77" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999967" y="-0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="75" node1="74" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="75" node1="74" materialID="0" sectionID="0">
         <secondAxis x="0.49999999999999967" y="-0.8660254037844387" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="88" node1="87" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="88" node1="87" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844384" y="-0.5000000000000003" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="88" node1="89" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="88" node1="89" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844384" y="-0.5000000000000003" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="88" node1="90" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="88" node1="90" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844384" y="-0.5000000000000003" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="5" node1="10" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="5" node1="10" materialID="0" sectionID="0">
         <secondAxis x="0.4330127018922189" y="-0.25" z="0.8660254037844392" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="10" node1="16" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="10" node1="16" materialID="0" sectionID="0">
         <secondAxis x="0.4330127018922189" y="-0.25" z="0.8660254037844392" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="10" node1="15" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="10" node1="15" materialID="0" sectionID="0">
         <secondAxis x="0.4330127018922189" y="-0.25" z="0.8660254037844392" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="93" node1="92" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="93" node1="92" materialID="0" sectionID="0">
         <secondAxis x="-0.75" y="0.43301270189221963" z="0.4999999999999998" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="92" node1="91" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="92" node1="91" materialID="0" sectionID="0">
         <secondAxis x="-0.75" y="0.43301270189221963" z="0.4999999999999998" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="92" node1="94" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="92" node1="94" materialID="0" sectionID="0">
         <secondAxis x="0.7500000000000002" y="-0.4330127018922197" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="92" node1="95" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="92" node1="95" materialID="0" sectionID="0">
         <secondAxis x="0.7500000000000002" y="-0.4330127018922197" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="97" node1="96" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="97" node1="96" materialID="0" sectionID="0">
         <secondAxis x="0.7500000000000002" y="-0.4330127018922197" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="97" node1="98" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="97" node1="98" materialID="0" sectionID="0">
         <secondAxis x="0.7500000000000002" y="-0.4330127018922197" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="97" node1="99" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="97" node1="99" materialID="0" sectionID="0">
         <secondAxis x="0.7500000000000002" y="-0.4330127018922197" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="100" node1="101" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="100" node1="101" materialID="0" sectionID="0">
         <secondAxis x="0.7500000000000002" y="-0.4330127018922197" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="105" node1="106" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="105" node1="106" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844384" y="-0.5000000000000003" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="105" node1="107" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="105" node1="107" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844384" y="-0.5000000000000003" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="105" node1="108" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="105" node1="108" materialID="0" sectionID="0">
         <secondAxis x="-4.4295652844871226E-16" y="1.4075607791801215E-16" z="1.0000000000000002" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="105" node1="104" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="105" node1="104" materialID="0" sectionID="0">
         <secondAxis x="-4.4295652844871226E-16" y="1.4075607791801215E-16" z="1.0000000000000002" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="101" node1="102" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="101" node1="102" materialID="0" sectionID="0">
         <secondAxis x="0.7500000000000002" y="-0.4330127018922197" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="101" node1="103" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="101" node1="103" materialID="0" sectionID="0">
         <secondAxis x="0.7500000000000002" y="-0.4330127018922197" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="110" node1="111" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="110" node1="111" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844384" y="-0.5000000000000003" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="110" node1="109" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="110" node1="109" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844384" y="-0.5000000000000003" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="110" node1="112" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="110" node1="112" materialID="0" sectionID="0">
         <secondAxis x="0.8660254037844384" y="-0.5000000000000003" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="8" node1="13" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="8" node1="13" materialID="0" sectionID="0">
         <secondAxis x="2.220446049250313E-16" y="-0.9999999999999999" z="-1.0605752387249068E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="13" node1="21" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="13" node1="21" materialID="0" sectionID="0">
         <secondAxis x="2.220446049250313E-16" y="-0.9999999999999999" z="-1.0605752387249068E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="13" node1="22" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="13" node1="22" materialID="0" sectionID="0">
         <secondAxis x="2.220446049250313E-16" y="-0.9999999999999999" z="-1.0605752387249068E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="115" node1="114" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="115" node1="114" materialID="0" sectionID="0">
         <secondAxis x="0.9999999999999999" y="2.220446049250313E-16" z="-6.123233995736767E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="114" node1="116" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="114" node1="116" materialID="0" sectionID="0">
         <secondAxis x="0.9999999999999999" y="2.220446049250313E-16" z="-6.123233995736767E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="114" node1="117" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="114" node1="117" materialID="0" sectionID="0">
         <secondAxis x="-0.9999999999999999" y="-4.440892098500626E-16" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="114" node1="113" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="114" node1="113" materialID="0" sectionID="0">
         <secondAxis x="-0.9999999999999999" y="-4.440892098500626E-16" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="119" node1="121" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="119" node1="121" materialID="0" sectionID="0">
         <secondAxis x="-0.9999999999999999" y="-4.440892098500626E-16" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="119" node1="118" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="119" node1="118" materialID="0" sectionID="0">
         <secondAxis x="-0.9999999999999999" y="-4.440892098500626E-16" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="119" node1="120" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="119" node1="120" materialID="0" sectionID="0">
         <secondAxis x="-0.9999999999999999" y="-4.440892098500626E-16" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="129" node1="128" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="129" node1="128" materialID="0" sectionID="0">
         <secondAxis x="-0.9999999999999999" y="-4.440892098500626E-16" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="123" node1="126" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="123" node1="126" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844384" y="-0.5000000000000003" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="123" node1="122" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="123" node1="122" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844384" y="-0.5000000000000003" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="123" node1="124" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="123" node1="124" materialID="0" sectionID="0">
         <secondAxis x="0.5000000000000003" y="-0.8660254037844384" z="-1.2246467991473532E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="123" node1="125" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="123" node1="125" materialID="0" sectionID="0">
         <secondAxis x="0.5000000000000003" y="-0.8660254037844384" z="-1.2246467991473532E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="128" node1="130" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="128" node1="130" materialID="0" sectionID="0">
         <secondAxis x="-0.9999999999999999" y="-4.440892098500626E-16" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="128" node1="127" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="128" node1="127" materialID="0" sectionID="0">
         <secondAxis x="-0.9999999999999999" y="-4.440892098500626E-16" z="6.123233995736765E-17" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="141" node1="140" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="141" node1="140" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844384" y="-0.5000000000000003" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="141" node1="142" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="141" node1="142" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844384" y="-0.5000000000000003" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="141" node1="143" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="141" node1="143" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844384" y="-0.5000000000000003" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="9" node1="14" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="9" node1="14" materialID="0" sectionID="0">
         <secondAxis x="-0.43301270189221897" y="-0.25" z="0.8660254037844392" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="14" node1="23" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="14" node1="23" materialID="0" sectionID="0">
         <secondAxis x="-0.43301270189221897" y="-0.25" z="0.8660254037844392" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="14" node1="24" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="14" node1="24" materialID="0" sectionID="0">
         <secondAxis x="-0.43301270189221897" y="-0.25" z="0.8660254037844392" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="133" node1="132" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="133" node1="132" materialID="0" sectionID="0">
         <secondAxis x="0.75" y="0.43301270189221996" z="0.4999999999999998" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="132" node1="134" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="132" node1="134" materialID="0" sectionID="0">
         <secondAxis x="0.75" y="0.43301270189221996" z="0.4999999999999998" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="132" node1="131" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="132" node1="131" materialID="0" sectionID="0">
         <secondAxis x="-0.75" y="-0.43301270189222" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="132" node1="135" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="132" node1="135" materialID="0" sectionID="0">
         <secondAxis x="-0.75" y="-0.43301270189222" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="137" node1="136" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="137" node1="136" materialID="0" sectionID="0">
         <secondAxis x="-0.75" y="-0.43301270189222" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="137" node1="139" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="137" node1="139" materialID="0" sectionID="0">
         <secondAxis x="-0.75" y="-0.43301270189222" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="137" node1="138" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="137" node1="138" materialID="0" sectionID="0">
         <secondAxis x="-0.75" y="-0.43301270189222" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="144" node1="145" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="144" node1="145" materialID="0" sectionID="0">
         <secondAxis x="-0.75" y="-0.43301270189222" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="149" node1="150" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="149" node1="150" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844384" y="-0.5000000000000003" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="149" node1="151" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="149" node1="151" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844384" y="-0.5000000000000003" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="149" node1="152" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="149" node1="152" materialID="0" sectionID="0">
         <secondAxis x="3.433766034384162E-16" y="3.1323356744974346E-16" z="1.0000000000000002" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="149" node1="148" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="149" node1="148" materialID="0" sectionID="0">
         <secondAxis x="3.433766034384162E-16" y="3.1323356744974346E-16" z="1.0000000000000002" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="145" node1="146" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="145" node1="146" materialID="0" sectionID="0">
         <secondAxis x="-0.75" y="-0.43301270189222" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="145" node1="147" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="145" node1="147" materialID="0" sectionID="0">
         <secondAxis x="-0.75" y="-0.43301270189222" z="-0.49999999999999967" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="154" node1="156" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="154" node1="156" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844384" y="-0.5000000000000003" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="154" node1="153" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="154" node1="153" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844384" y="-0.5000000000000003" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="154" node1="155" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="154" node1="155" materialID="0" sectionID="0">
         <secondAxis x="-0.8660254037844384" y="-0.5000000000000003" z="4.539896453677554E-16" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="3" node1="4" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="3" node1="4" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="4" node1="6" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="4" node1="6" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="4" node1="8" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="4" node1="8" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="4" node1="9" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="4" node1="9" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="4" node1="7" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="4" node1="7" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="4" node1="5" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="4" node1="5" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
     </elements>
@@ -69831,7 +69831,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="8.0" factor="1.0" />
         </timeTable>
@@ -69847,7 +69847,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="8.0" factor="1.0" />
         </timeTable>
@@ -69863,7 +69863,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="8.0" factor="1.0" />
         </timeTable>
@@ -69879,7 +69879,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="8.0" factor="1.0" />
         </timeTable>
@@ -69895,7 +69895,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="8.0" factor="1.0" />
         </timeTable>
@@ -69911,7 +69911,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="8.0" factor="1.0" />
         </timeTable>
@@ -69927,7 +69927,7 @@
         <disp x="0.0" y="0.0" z="40.0" />
         <isRotation x="false" y="false" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="1.0" factor="1.0" />
           <row time="8.0" factor="1.0" />
@@ -69944,7 +69944,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="false" z="false" />
         <rotation x="20.0" y="20.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="1.0" factor="0.0" />
           <row time="1.314159265" factor="0.309016994" />
@@ -69980,7 +69980,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="false" y="true" z="false" />
         <rotation x="20.0" y="20.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="1.0" factor="1.0" />
           <row time="1.314159265" factor="0.951056516" />
@@ -70032,7 +70032,7 @@
       <connector name="Connector 19" xCoord="-104.67963821213925" yCoord="79.5633516181826" zCoord="259.9125718681262" set0ID="86" set1ID="88" type="SPHERICAL" />
       <connector name="Connector 20" xCoord="-132.67963821213925" yCoord="31.06592900625403" zCoord="259.9125718681262" set0ID="85" set1ID="87" type="SPHERICAL" />
       <connector name="Connector 21" xCoord="-58.05771365940048" yCoord="52.646170927520444" zCoord="59.0" set0ID="92" set1ID="96" type="SPHERICAL" />
-      <connector name="Connector 22" xCoord="-86.05771365940048" yCoord="4.148748315591831" zCoord="58.999999999999964" set0ID="95" set1ID="91" type="SPHERICAL" />
+      <connector name="Connector 22" xCoord="-86.05771365940048" yCoord="4.148748315591824" zCoord="58.99999999999996" set0ID="95" set1ID="91" type="SPHERICAL" />
       <connector name="Connector 23" xCoord="-96.30642496536478" yCoord="42.39745962155616" zCoord="59.0" set0ID="94" set1ID="98" type="SPHERICAL" />
       <connector name="Connector 24" xCoord="-47.80900235343619" yCoord="14.397459621556163" zCoord="59.0" set0ID="93" set1ID="97" type="SPHERICAL" />
       <connector name="Connector 25" xCoord="-157.0716504635902" yCoord="77.48027892032492" zCoord="259.9125719713137" set0ID="102" set1ID="104" type="SPHERICAL" />
@@ -70463,7 +70463,7 @@
       <step name="Step 1" type="MECHANICAL_STATIC" duration="1.0" nIncrements="5" maxIterations="100" gravity="NO_GRAVITY" gValue="-9810.0" />
       <step name="Step 2" type="MECHANICAL_STATIC" duration="6.2831853" nIncrements="20" maxIterations="100" gravity="NO_GRAVITY" gValue="-9810.0" />
     </steps>
-  <settings newPartType="BEAM" module="10.0" pressureAngle="20.0" constraintType="LAGRANGE_MULTIPLIERS" penaltyFactor="1.0E8" isReorderNodes="true" isLargeDisplacement="true" isWriteMatrixView="false" unitSystem="t_mm_s_N" meshSize="100.0" meshCount="20" isShowAxes="true" isShowGrid="false" isShowScale="false" isShowOrientations="false" isShowNodes="true" isShowEdges="true" isShowSections="false" isShowSupports="false" isShowLoads="true" />
+    <settings newPartType="BEAM" module="10.0" pressureAngle="20.0" constraintType="LAGRANGE_MULTIPLIERS" penaltyFactor="1.0E8" isReorderNodes="true" isLargeDisplacement="true" isWriteMatrixView="false" unitSystem="t_mm_s_N" meshSize="100.0" meshCount="20" isShowAxes="true" isShowGrid="false" isShowScale="false" isShowOrientations="false" isShowNodes="true" isShowEdges="true" isShowSections="false" isShowSupports="false" isShowLoads="true" />
   </model>
 </root>
 

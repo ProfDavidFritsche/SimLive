@@ -134,8 +134,8 @@
                             </xs:restriction>
                           </xs:simpleType>
                         </xs:attribute>
-                        <xs:attribute name="stiffnessDamping" type="xs:double" use="required"/>
-                        <xs:attribute name="massDamping" type="xs:double" use="required"/>
+                        <xs:attribute name="alphaValue" type="xs:double" use="required"/>
+                        <xs:attribute name="betaValue" type="xs:double" use="required"/>
                         <xs:attribute name="node0" type="xs:nonNegativeInteger" use="required"/>
                         <xs:attribute name="node1" type="xs:nonNegativeInteger" use="optional"/>
                         <xs:attribute name="node2" type="xs:nonNegativeInteger" use="optional"/>

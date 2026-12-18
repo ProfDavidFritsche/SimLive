@@ -557,8 +557,8 @@ public class XML {
 					}*/
 					((PlaneElement) element).setThickness(getDoubleAttribute(XMLelement, "thickness"));
 				}
-				element.setStiffnessDamping(getDoubleAttribute(XMLelement, "stiffnessDamping"));
-				element.setMassDamping(getDoubleAttribute(XMLelement, "massDamping"));
+				element.setAlphaValue(getDoubleAttribute(XMLelement, "alphaValue"));
+				element.setBetaValue(getDoubleAttribute(XMLelement, "betaValue"));
 				SimLive.model.getElements().add(element);
 			}
 			
@@ -1064,8 +1064,8 @@ public class XML {
 				Element element = elements.get(i);
 				org.jdom.Element XMLelement = new org.jdom.Element("element");
 				setStringAttribute(XMLelement, "type", element.getType().toString());
-				setDoubleAttribute(XMLelement, "stiffnessDamping", element.getStiffnessDamping());
-				setDoubleAttribute(XMLelement, "massDamping", element.getMassDamping());
+				setDoubleAttribute(XMLelement, "alphaValue", element.getAlphaValue());
+				setDoubleAttribute(XMLelement, "betaValue", element.getBetaValue());
 				int[] elemNodes = element.getElementNodes();
 				if (element.getType() == Element.Type.POINT_MASS) {
 					setIntegerAttribute(XMLelement, "node0", elemNodes[0]);

@@ -11,8 +11,8 @@ public abstract class Element implements DeepEqualsInterface {
 	protected Material material;
 	protected Matrix I;
 	protected int id;
-	protected double stiffnessDamping;
-	protected double massDamping;
+	protected double alphaValue;
+	protected double betaValue;
 	public Matrix M_elem, Tt_K_elem_T; //solution speed-up
 	
 	public Element() {
@@ -102,20 +102,20 @@ public abstract class Element implements DeepEqualsInterface {
 		return id;
 	}
 	
-	public double getStiffnessDamping() {
-		return stiffnessDamping;
+	public double getAlphaValue() {
+		return alphaValue;
 	}
 
-	public void setStiffnessDamping(double stiffnessDamping) {
-		this.stiffnessDamping = stiffnessDamping;
+	public void setAlphaValue(double alphaValue) {
+		this.alphaValue = alphaValue;
 	}
 	
-	public double getMassDamping() {
-		return massDamping;
+	public double getBetaValue() {
+		return betaValue;
 	}
 
-	public void setMassDamping(double massDamping) {
-		this.massDamping = massDamping;
+	public void setBetaValue(double betaValue) {
+		this.betaValue = betaValue;
 	}
 	
 	protected abstract Matrix getMelem(ArrayList<Node> nodes);

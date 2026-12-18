@@ -571,8 +571,8 @@ public class Quad extends PlaneElement {
 				newElement.setMaterial(this.getMaterial());
 				//newElement.setState(this.getState());
 				newElement.setThickness(this.getThickness());
-				newElement.setStiffnessDamping(this.getStiffnessDamping());
-				newElement.setMassDamping(this.getMassDamping());
+				newElement.setAlphaValue(this.getAlphaValue());
+				newElement.setBetaValue(this.getBetaValue());
 				elements.add(id++, newElement);
 				newElements.add(newElement);
 			}
@@ -608,8 +608,8 @@ public class Quad extends PlaneElement {
 		//quad.state = this.state;
 		quad.R0 = this.R0.copy();
 		quad.id = this.id;
-		quad.stiffnessDamping = this.stiffnessDamping;
-		quad.massDamping = this.massDamping;
+		quad.alphaValue = this.alphaValue;
+		quad.betaValue = this.betaValue;
 		return quad;
 	}
 
@@ -625,8 +625,8 @@ public class Quad extends PlaneElement {
 		//if (this.state != element.state) return false;
 		if (!Arrays.equals(this.R0.getRowPackedCopy(), element.R0.getRowPackedCopy())) return Result.RECALC;
 		if (this.id != element.id) return Result.RECALC;
-		if (this.stiffnessDamping != element.stiffnessDamping) return Result.RECALC;
-		if (this.massDamping != element.massDamping) return Result.RECALC;
+		if (this.alphaValue != element.alphaValue) return Result.RECALC;
+		if (this.betaValue != element.betaValue) return Result.RECALC;
 		return result;
 	}
 

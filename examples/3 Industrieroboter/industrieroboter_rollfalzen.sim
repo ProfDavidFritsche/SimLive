@@ -35,35 +35,35 @@
       <node xCoord="656.74426" yCoord="-360.471392249049" zCoord="-685.893577750951" />
     </nodes>
     <elements>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="0" node1="1" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="0" node1="1" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="-1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="2" node1="3" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="2" node1="3" materialID="0" sectionID="0">
         <secondAxis x="1.0" y="0.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="5" node1="4" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="5" node1="4" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="0.9999999999999999" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="5" node1="6" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="5" node1="6" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="0.9999999999999999" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="7" node1="8" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="7" node1="8" materialID="0" sectionID="0">
         <secondAxis x="0.0" y="0.9999999999999999" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="9" node1="10" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="9" node1="10" materialID="0" sectionID="0">
         <secondAxis x="1.0" y="0.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="11" node1="12" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="11" node1="12" materialID="0" sectionID="0">
         <secondAxis x="1.0" y="0.0" z="0.0" />
       </element>
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="13" node1="14" node2="15" node3="16" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="14" node1="17" node2="18" node3="15" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="17" node1="19" node2="20" node3="18" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="19" node1="21" node2="22" node3="20" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="21" node1="23" node2="24" node3="22" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="23" node1="25" node2="26" node3="24" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="25" node1="27" node2="28" node3="26" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="27" node1="29" node2="30" node3="28" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="13" node1="14" node2="15" node3="16" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="14" node1="17" node2="18" node3="15" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="17" node1="19" node2="20" node3="18" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="19" node1="21" node2="22" node3="20" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="21" node1="23" node2="24" node3="22" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="23" node1="25" node2="26" node3="24" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="25" node1="27" node2="28" node3="26" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="27" node1="29" node2="30" node3="28" materialID="0" thickness="1.0" />
     </elements>
     <sets>
       <set type="BASIC" view="HIDDEN">
@@ -153790,7 +153790,7 @@
         <disp x="1.0" y="0.0" z="500.0" />
         <isRotation x="false" y="false" z="false" />
         <rotation x="0.0" y="0.0" z="45.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="1.0" factor="100.0" />
           <row time="5.0" factor="100.0" />
@@ -153808,7 +153808,7 @@
         <disp x="0.0" y="1.0" z="0.0" />
         <isRotation x="false" y="false" z="false" />
         <rotation x="0.0" y="0.0" z="45.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="1.0" factor="-492.8932188" />
           <row time="1.05" factor="-479.1464033" />
@@ -153905,7 +153905,7 @@
         <disp x="0.0" y="-100.0" z="1.0" />
         <isRotation x="false" y="false" z="false" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="1.0" factor="-707.1067812" />
           <row time="1.05" factor="-693.0873625" />
@@ -154002,7 +154002,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="1.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="1.0" factor="-45.0" />
           <row time="5.0" factor="45.0" />
@@ -154103,7 +154103,7 @@
       <step name="Step 5" type="MECHANICAL_STATIC" duration="1.0" nIncrements="20" maxIterations="100" gravity="NO_GRAVITY" gValue="-9810.0" />
       <step name="Step 6" type="MECHANICAL_STATIC" duration="1.0" nIncrements="20" maxIterations="100" gravity="NO_GRAVITY" gValue="-9810.0" />
     </steps>
-  <settings newPartType="BEAM" module="10.0" pressureAngle="20.0" constraintType="LAGRANGE_MULTIPLIERS" penaltyFactor="1.0E8" isReorderNodes="true" isLargeDisplacement="true" isWriteMatrixView="false" unitSystem="t_mm_s_N" meshSize="100.0" meshCount="20" isShowAxes="true" isShowGrid="false" isShowScale="true" isShowOrientations="false" isShowNodes="false" isShowEdges="true" isShowSections="false" isShowSupports="true" isShowLoads="true" />
+    <settings newPartType="BEAM" module="10.0" pressureAngle="20.0" constraintType="LAGRANGE_MULTIPLIERS" penaltyFactor="1.0E8" isReorderNodes="true" isLargeDisplacement="true" isWriteMatrixView="false" unitSystem="t_mm_s_N" meshSize="100.0" meshCount="20" isShowAxes="true" isShowGrid="false" isShowScale="true" isShowOrientations="false" isShowNodes="false" isShowEdges="true" isShowSections="false" isShowSupports="true" isShowLoads="true" />
   </model>
 </root>
 

@@ -466,8 +466,8 @@ public class Tri extends PlaneElement {
 			newElement.setMaterial(this.getMaterial());
 			//newElement.setState(this.getState());
 			newElement.setThickness(this.getThickness());
-			newElement.setStiffnessDamping(this.getStiffnessDamping());
-			newElement.setMassDamping(this.getMassDamping());
+			newElement.setAlphaValue(this.getAlphaValue());
+			newElement.setBetaValue(this.getBetaValue());
 			elements.add(id++, newElement);
 			newElements.add(newElement);
 		}
@@ -506,8 +506,8 @@ public class Tri extends PlaneElement {
 		//tri.state = this.state;
 		tri.R0 = this.R0.copy();
 		tri.id = this.id;
-		tri.stiffnessDamping = this.stiffnessDamping;
-		tri.massDamping = this.massDamping;
+		tri.alphaValue = this.alphaValue;
+		tri.betaValue = this.betaValue;
 		return tri;
 	}
 
@@ -523,8 +523,8 @@ public class Tri extends PlaneElement {
 		//if (this.state != element.state) return false;
 		if (!Arrays.equals(this.R0.getRowPackedCopy(), element.R0.getRowPackedCopy())) return Result.RECALC;
 		if (this.id != element.id) return Result.RECALC;
-		if (this.stiffnessDamping != element.stiffnessDamping) return Result.RECALC;
-		if (this.massDamping != element.massDamping) return Result.RECALC;
+		if (this.alphaValue != element.alphaValue) return Result.RECALC;
+		if (this.betaValue != element.betaValue) return Result.RECALC;
 		return result;
 	}
 

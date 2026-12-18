@@ -322,18 +322,18 @@ public class PartDialog extends Composite {
 		lblDamping.setFont(SimLive.FONT_BOLD);
 		lblDamping.setText("Damping");
 		
-		if (!SimLive.model.doElementsContainType(elementSet, Element.Type.POINT_MASS)) {
-			Label lblToStiffness = new Label(this, SWT.NONE);
-			lblToStiffness.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
-			lblToStiffness.setText("To Stiffness:");
+		if (!SimLive.model.doElementsContainType(elementSet, Element.Type.SPRING)) {
+			Label lblAlphaValue = new Label(this, SWT.NONE);
+			lblAlphaValue.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
+			lblAlphaValue.setText("\u03b1-Value:");
 			
-			Text text_2 = new Text(this, SWT.BORDER);
+			final Text text_2 = new Text(this, SWT.BORDER);
 			text_2.addSelectionListener(new SelectionAdapter() {
 				@Override
 				public void widgetDefaultSelected(SelectionEvent arg0) {
 					double value = SimLive.getInputDouble(text_2);
 					for (int e = 0; e < elementSet.size(); e++) {
-						elementSet.get(e).setStiffnessDamping(value);
+						elementSet.get(e).setAlphaValue(value);
 					}
 				}
 			});
@@ -349,17 +349,17 @@ public class PartDialog extends Composite {
 				}
 			});
 			text_2.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 2, 1));
-			if (SimLive.model.haveElementsSameStiffnessDamping(elementSet)) {
-				text_2.setText(SimLive.double2String(elementSet.get(0).getStiffnessDamping()));
+			if (SimLive.model.haveElementsSameAlphaValue(elementSet)) {
+				text_2.setText(SimLive.double2String(elementSet.get(0).getAlphaValue()));
 			}
 			Label lblUnit_1 = new Label(this, SWT.NONE);
-			lblUnit_1.setText(Units.getTimeUnit());
+			lblUnit_1.setText("1/"+Units.getTimeUnit());
 		}
 		
-		if (!SimLive.model.doElementsContainType(elementSet, Element.Type.SPRING)) {
-			Label lblToMass = new Label(this, SWT.NONE);
-			lblToMass.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
-			lblToMass.setText("To Mass:");
+		if (!SimLive.model.doElementsContainType(elementSet, Element.Type.POINT_MASS)) {
+			Label lblBetaValue = new Label(this, SWT.NONE);
+			lblBetaValue.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, true, false, 1, 1));
+			lblBetaValue.setText("\u03b2-Value:");
 			
 			final Text text_3 = new Text(this, SWT.BORDER);
 			text_3.addSelectionListener(new SelectionAdapter() {
@@ -367,7 +367,7 @@ public class PartDialog extends Composite {
 				public void widgetDefaultSelected(SelectionEvent arg0) {
 					double value = SimLive.getInputDouble(text_3);
 					for (int e = 0; e < elementSet.size(); e++) {
-						elementSet.get(e).setMassDamping(value);
+						elementSet.get(e).setBetaValue(value);
 					}
 				}
 			});
@@ -383,11 +383,11 @@ public class PartDialog extends Composite {
 				}
 			});
 			text_3.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 2, 1));
-			if (SimLive.model.haveElementsSameMassDamping(elementSet)) {
-				text_3.setText(SimLive.double2String(elementSet.get(0).getMassDamping()));
+			if (SimLive.model.haveElementsSameBetaValue(elementSet)) {
+				text_3.setText(SimLive.double2String(elementSet.get(0).getBetaValue()));
 			}
 			Label lblUnit_2 = new Label(this, SWT.NONE);
-			lblUnit_2.setText("1/"+Units.getTimeUnit());
+			lblUnit_2.setText(Units.getTimeUnit());
 		}
 		
 		Label lblOrientate = new Label(this, SWT.NONE);

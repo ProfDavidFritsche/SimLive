@@ -91,62 +91,62 @@
       <node xCoord="-200.0" yCoord="166.66666666666663" zCoord="0.0" />
     </nodes>
     <elements>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="6" node1="7" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="6" node1="7" materialID="0" sectionID="0">
         <secondAxis x="6.123233995736766E-17" y="-1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="4" node1="5" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="4" node1="5" materialID="0" sectionID="0">
         <secondAxis x="-0.2588190451025207" y="-0.9659258262890682" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="1" node1="0" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="1" node1="0" materialID="0" sectionID="0">
         <secondAxis x="0.25881904510252085" y="-0.9659258262890683" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="0.0" massDamping="0.0" node0="2" node1="3" materialID="0" sectionID="0">
+      <element type="BEAM" alphaValue="0.0" betaValue="0.0" node0="2" node1="3" materialID="0" sectionID="0">
         <secondAxis x="2.6716604761833906E-9" y="-1.000000039311224" z="0.0" />
       </element>
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="8" node1="9" node2="11" node3="10" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="9" node1="12" node2="13" node3="11" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="11" node1="13" node2="16" node3="15" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="10" node1="11" node2="15" node3="14" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="12" node1="17" node2="18" node3="13" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="17" node1="20" node2="21" node3="18" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="18" node1="21" node2="22" node3="19" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="13" node1="18" node2="19" node3="16" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="20" node1="23" node2="24" node3="21" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="23" node1="26" node2="27" node3="24" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="24" node1="27" node2="28" node3="25" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="21" node1="24" node2="25" node3="22" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="26" node1="29" node2="30" node3="27" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="29" node1="32" node2="33" node3="30" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="30" node1="33" node2="34" node3="31" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="27" node1="30" node2="31" node3="28" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="32" node1="35" node2="36" node3="33" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="35" node1="38" node2="39" node3="36" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="36" node1="39" node2="40" node3="37" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="33" node1="36" node2="37" node3="34" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="38" node1="41" node2="42" node3="39" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="41" node1="44" node2="45" node3="42" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="42" node1="45" node2="46" node3="43" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="39" node1="42" node2="43" node3="40" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="44" node1="47" node2="48" node3="45" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="47" node1="50" node2="51" node3="48" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="48" node1="51" node2="52" node3="49" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="45" node1="48" node2="49" node3="46" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="50" node1="53" node2="54" node3="51" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="53" node1="56" node2="57" node3="54" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="54" node1="57" node2="58" node3="55" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="51" node1="54" node2="55" node3="52" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="56" node1="59" node2="60" node3="57" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="59" node1="62" node2="63" node3="60" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="60" node1="63" node2="64" node3="61" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="57" node1="60" node2="61" node3="58" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="62" node1="65" node2="66" node3="63" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="65" node1="68" node2="69" node3="66" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="66" node1="69" node2="70" node3="67" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="63" node1="66" node2="67" node3="64" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="71" node1="72" node2="73" node3="74" materialID="0" thickness="30.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="75" node1="76" node2="77" node3="78" materialID="0" thickness="30.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="79" node1="80" node2="81" node3="82" materialID="0" thickness="1.0" />
-      <element type="QUAD" stiffnessDamping="0.0" massDamping="0.0" node0="83" node1="84" node2="85" node3="86" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="8" node1="9" node2="11" node3="10" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="9" node1="12" node2="13" node3="11" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="11" node1="13" node2="16" node3="15" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="10" node1="11" node2="15" node3="14" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="12" node1="17" node2="18" node3="13" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="17" node1="20" node2="21" node3="18" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="18" node1="21" node2="22" node3="19" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="13" node1="18" node2="19" node3="16" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="20" node1="23" node2="24" node3="21" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="23" node1="26" node2="27" node3="24" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="24" node1="27" node2="28" node3="25" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="21" node1="24" node2="25" node3="22" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="26" node1="29" node2="30" node3="27" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="29" node1="32" node2="33" node3="30" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="30" node1="33" node2="34" node3="31" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="27" node1="30" node2="31" node3="28" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="32" node1="35" node2="36" node3="33" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="35" node1="38" node2="39" node3="36" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="36" node1="39" node2="40" node3="37" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="33" node1="36" node2="37" node3="34" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="38" node1="41" node2="42" node3="39" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="41" node1="44" node2="45" node3="42" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="42" node1="45" node2="46" node3="43" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="39" node1="42" node2="43" node3="40" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="44" node1="47" node2="48" node3="45" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="47" node1="50" node2="51" node3="48" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="48" node1="51" node2="52" node3="49" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="45" node1="48" node2="49" node3="46" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="50" node1="53" node2="54" node3="51" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="53" node1="56" node2="57" node3="54" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="54" node1="57" node2="58" node3="55" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="51" node1="54" node2="55" node3="52" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="56" node1="59" node2="60" node3="57" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="59" node1="62" node2="63" node3="60" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="60" node1="63" node2="64" node3="61" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="57" node1="60" node2="61" node3="58" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="62" node1="65" node2="66" node3="63" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="65" node1="68" node2="69" node3="66" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="66" node1="69" node2="70" node3="67" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="63" node1="66" node2="67" node3="64" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="71" node1="72" node2="73" node3="74" materialID="0" thickness="30.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="75" node1="76" node2="77" node3="78" materialID="0" thickness="30.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="79" node1="80" node2="81" node3="82" materialID="0" thickness="1.0" />
+      <element type="QUAD" alphaValue="0.0" betaValue="0.0" node0="83" node1="84" node2="85" node3="86" materialID="0" thickness="1.0" />
     </elements>
     <sets>
       <set type="BASIC" view="HIDDEN">
@@ -164028,7 +164028,7 @@
         <disp x="1.0" y="-200.0" z="0.0" />
         <isRotation x="false" y="false" z="false" />
         <rotation x="0.0" y="0.0" z="60.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
         </timeTable>
         <nodes>
@@ -164043,7 +164043,7 @@
         <disp x="0.0" y="1.0" z="1.0" />
         <isRotation x="false" y="false" z="false" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
         </timeTable>
         <nodes>
@@ -164058,7 +164058,7 @@
         <disp x="0.0" y="1.0" z="1.0" />
         <isRotation x="false" y="false" z="false" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
         </timeTable>
         <nodes>
@@ -164073,7 +164073,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="1.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
         </timeTable>
         <nodes>
@@ -164088,7 +164088,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="false" y="false" z="false" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
         </timeTable>
         <nodes>
@@ -164103,7 +164103,7 @@
         <disp x="501.87033" y="300.0" z="55.0" />
         <isRotation x="false" y="false" z="false" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="2.0" factor="1.0" />
           <row time="9.0" factor="1.0" />
         </timeTable>
@@ -164123,7 +164123,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="11.0" factor="1.0" />
         </timeTable>
@@ -164139,7 +164139,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="11.0" factor="1.0" />
         </timeTable>
@@ -164155,7 +164155,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="11.0" factor="1.0" />
         </timeTable>
@@ -164171,7 +164171,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="11.0" factor="1.0" />
         </timeTable>
@@ -164187,7 +164187,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="11.0" factor="1.0" />
         </timeTable>
@@ -164203,7 +164203,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="11.0" factor="1.0" />
         </timeTable>
@@ -164219,7 +164219,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="11.0" factor="1.0" />
         </timeTable>
@@ -164235,7 +164235,7 @@
         <disp x="0.0" y="0.0" z="0.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="11.0" factor="1.0" />
         </timeTable>
@@ -164328,7 +164328,7 @@
       </section>
     </sections>
     <steps />
-  <settings newPartType="RECTANGULAR" module="10.0" pressureAngle="20.0" constraintType="PENALTY_METHOD" penaltyFactor="1000.0" isReorderNodes="true" isLargeDisplacement="true" isWriteMatrixView="false" unitSystem="t_mm_s_N" meshSize="100.0" meshCount="20" isShowAxes="true" isShowGrid="false" isShowScale="true" isShowOrientations="false" isShowNodes="false" isShowEdges="false" isShowSections="false" isShowSupports="false" isShowLoads="false" />
+    <settings newPartType="RECTANGULAR" module="10.0" pressureAngle="20.0" constraintType="PENALTY_METHOD" penaltyFactor="1000.0" isReorderNodes="true" isLargeDisplacement="true" isWriteMatrixView="false" unitSystem="t_mm_s_N" meshSize="100.0" meshCount="20" isShowAxes="true" isShowGrid="false" isShowScale="true" isShowOrientations="false" isShowNodes="false" isShowEdges="false" isShowSections="false" isShowSupports="false" isShowLoads="false" />
   </model>
 </root>
 

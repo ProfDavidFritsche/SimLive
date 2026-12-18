@@ -217,8 +217,8 @@ public class Spring extends LineElement {
 		newElement.setElementNodes(element_node[1]);
 		newElement.setStiffness(this.getStiffness());
 		newElement.setQ0(q0.clone());
-		newElement.setStiffnessDamping(this.getStiffnessDamping());
-		newElement.setMassDamping(this.getMassDamping());
+		newElement.setAlphaValue(this.getAlphaValue());
+		newElement.setBetaValue(this.getBetaValue());
 		elements.add(this.getID()+1, newElement);
 		newElements.add(newElement);
 		return newElements;
@@ -246,8 +246,8 @@ public class Spring extends LineElement {
 		spring.R0 = this.R0.copy();
 		spring.q0 = this.q0.clone();
 		spring.id = this.id;
-		spring.stiffnessDamping = this.stiffnessDamping;
-		spring.massDamping = this.massDamping;
+		spring.alphaValue = this.alphaValue;
+		spring.betaValue = this.betaValue;
 		return spring;
 	}
 
@@ -261,8 +261,8 @@ public class Spring extends LineElement {
 		if (!Arrays.equals(this.R0.getRowPackedCopy(), element.R0.getRowPackedCopy())) return Result.RECALC;
 		if (!Arrays.equals(this.q0, element.q0)) return Result.RECALC;
 		if (this.id != element.id) return Result.RECALC;
-		if (this.stiffnessDamping != element.stiffnessDamping) return Result.RECALC;
-		if (this.massDamping != element.massDamping) return Result.RECALC;
+		if (this.alphaValue != element.alphaValue) return Result.RECALC;
+		if (this.betaValue != element.betaValue) return Result.RECALC;
 		return result;
 	}
 

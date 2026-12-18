@@ -39,8 +39,8 @@ public class PointMass extends Element {
 		pointMass.elementNodes = this.elementNodes.clone();
 		pointMass.mass = this.mass;
 		pointMass.id = this.id;
-		pointMass.stiffnessDamping = this.stiffnessDamping;
-		pointMass.massDamping = this.massDamping;
+		pointMass.alphaValue = this.alphaValue;
+		pointMass.betaValue = this.betaValue;
 		return pointMass;
 	}
 
@@ -52,8 +52,8 @@ public class PointMass extends Element {
 		if (!Arrays.equals(this.elementNodes, element.elementNodes)) return Result.RECALC;
 		if (this.mass != element.mass) return Result.RECALC;
 		if (this.id != element.id) return Result.RECALC;
-		if (this.stiffnessDamping != element.stiffnessDamping) return Result.RECALC;
-		if (this.massDamping != element.massDamping) return Result.RECALC;
+		if (this.alphaValue != element.alphaValue) return Result.RECALC;
+		if (this.betaValue != element.betaValue) return Result.RECALC;
 		return result;
 	}
 

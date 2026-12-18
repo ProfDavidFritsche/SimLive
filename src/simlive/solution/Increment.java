@@ -130,9 +130,15 @@ public class Increment {
 		return result;
 	}
 	
-	public Matrix addDampingForce(int nDofs, Matrix f_int, Matrix u_global, Matrix v_half, ArrayList<Element> dStiffElems, ArrayList<Element> dMassElems) {
+	public Matrix addDampingForce(int nDofs, Matrix f_int, Matrix u_global, Matrix v_half, ArrayList<Element> dMassElems, ArrayList<Element> dStiffElems) {
 		ArrayList<Node> nodes = solution.getRefModel().getNodes();
 		
+		Matrix[] f_mass = new Matrix[dMassElems.size()];
+		IntStream.range(0, dMassElems.size()).parallel().forEach(e -> {
+			Element element = dMassElems.get(e);
+			Matrix M_elem = element.M_elem;
+			f_mass[e] = M_elem.times(element.globalToLocalVector(v_half)).times(element.getAlphaValue());
+	    });
 		Matrix[] f_stiff = new Matrix[dStiffElems.size()];
 		IntStream.range(0, dStiffElems.size()).parallel().forEach(e -> {
 			Element element = dStiffElems.get(e);
@@ -143,19 +149,13 @@ public class Increment {
 			else {
 				K_elem = element.getElementStiffness(nodes);
 			}
-			f_stiff[e] = K_elem.times(element.globalToLocalVector(v_half)).times(element.getStiffnessDamping());
+			f_stiff[e] = K_elem.times(element.globalToLocalVector(v_half)).times(element.getBetaValue());
 	    });
-		Matrix[] f_mass = new Matrix[dMassElems.size()];
-		IntStream.range(0, dMassElems.size()).parallel().forEach(e -> {
-			Element element = dMassElems.get(e);
-			Matrix M_elem = element.M_elem;
-			f_mass[e] = M_elem.times(element.globalToLocalVector(v_half)).times(element.getMassDamping());
-	    });
-		for (int e = 0; e < dStiffElems.size(); e++) {
-			f_int = dStiffElems.get(e).addLocalToGlobalMatrix(f_stiff[e], f_int);
-		}
 		for (int e = 0; e < dMassElems.size(); e++) {
 			f_int = dMassElems.get(e).addLocalToGlobalMatrix(f_mass[e], f_int);
+		}
+		for (int e = 0; e < dStiffElems.size(); e++) {
+			f_int = dStiffElems.get(e).addLocalToGlobalMatrix(f_stiff[e], f_int);
 		}
 		
 		return f_int;
@@ -1394,11 +1394,11 @@ public class Increment {
 					double[] eigenValues = eig.getRealEigenvalues();		
 					Arrays.sort(eigenValues);
 					double omega = Math.sqrt(eigenValues[eigenValues.length-1]);
-					if (elements.get(elem).getStiffnessDamping() > SimLive.string2Double(SimLive.double2String(2.0/omega))) {
+					if (elements.get(elem).getBetaValue() > SimLive.string2Double(SimLive.double2String(2.0/omega))) {
 						Solution.warnings += "Stiffness damping > "+SimLive.double2String(2.0/omega)+" for element \""+
 								elements.get(elem).getTypeString()+" "+Integer.toString(elem+1)+"\".\n";
 					}
-					double xi = elements.get(elem).getMassDamping()/(2.0*omega)+elements.get(elem).getStiffnessDamping()*omega/2.0;
+					double xi = elements.get(elem).getAlphaValue()/(2.0*omega)+elements.get(elem).getBetaValue()*omega/2.0;
 					double critTimeStep = 2.0/omega*(Math.sqrt(xi*xi+1.0)-xi);
 					if (critTimeStep < minCritTimeStep) {
 						minCritTimeStep = critTimeStep;

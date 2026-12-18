@@ -741,8 +741,8 @@ public class Beam extends LineElement {
 		newElement.setMaterial(this.getMaterial());
 		newElement.setSection(this.getSection());
 		newElement.setQ0(q0.clone());
-		newElement.setStiffnessDamping(this.getStiffnessDamping());
-		newElement.setMassDamping(this.getMassDamping());
+		newElement.setAlphaValue(this.getAlphaValue());
+		newElement.setBetaValue(this.getBetaValue());
 		elements.add(this.getID()+1, newElement);
 		newElements.add(newElement);
 		return newElements;
@@ -776,8 +776,8 @@ public class Beam extends LineElement {
 		beam.R0 = this.R0.copy();
 		beam.q0 = this.q0.clone();
 		beam.id = this.id;
-		beam.stiffnessDamping = this.stiffnessDamping;
-		beam.massDamping = this.massDamping;
+		beam.alphaValue = this.alphaValue;
+		beam.betaValue = this.betaValue;
 		return beam;
 	}
 
@@ -794,8 +794,8 @@ public class Beam extends LineElement {
 		if (!Arrays.equals(this.R0.getRowPackedCopy(), element.R0.getRowPackedCopy())) return Result.RECALC;
 		if (!Arrays.equals(this.q0, element.q0)) return Result.RECALC;
 		if (this.id != element.id) return Result.RECALC;
-		if (this.stiffnessDamping != element.stiffnessDamping) return Result.RECALC;
-		if (this.massDamping != element.massDamping) return Result.RECALC;
+		if (this.alphaValue != element.alphaValue) return Result.RECALC;
+		if (this.betaValue != element.betaValue) return Result.RECALC;
 		return result;
 	}
 

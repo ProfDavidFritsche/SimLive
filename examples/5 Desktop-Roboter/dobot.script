@@ -1,0 +1,68 @@
+--Dobot MG400 Script
+	local Option = {CP = 1, SpeedJ = 50, AccJ = 20}
+	local P = {coordinate = {283.5959032028578, -3.495263540226964E-14, 233.93458161605662, 0.0}, tool = 0, user = 0}
+MovJ(P, Option)
+	local Option = {CP = 1, SpeedJ = 50, AccJ = 20}
+	local P = {coordinate = {220.0, 75.0, 34.0, 0.0}, tool = 0, user = 0}
+MovJ(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {220.0, 75.0, 14.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {320.0, 75.0, 14.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {320.0, 55.0, 14.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P1 = {coordinate = {311.21, 33.79, 14.0, 0.0}, tool = 0, user = 0}
+	local P2 = {coordinate = {290.0, 25.0, 14.0, 0.0}, tool = 0, user = 0}
+Arc(P1, P2, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {250.0, 25.0, 14.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P1 = {coordinate = {228.77, 33.79, 14.0, 0.0}, tool = 0, user = 0}
+	local P2 = {coordinate = {220.0, 55.0, 14.0, 0.0}, tool = 0, user = 0}
+Arc(P1, P2, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {220.0, 75.0, 14.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {220.0, 75.0, 34.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedJ = 50, AccJ = 20}
+	local P = {coordinate = {320.0, 16.0, 34.0, 0.0}, tool = 0, user = 0}
+MovJ(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {320.0, 16.0, 14.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {336.0, 0.0, 14.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {320.0, -16.0, 14.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {320.0, -16.0, 34.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedJ = 50, AccJ = 20}
+	local P = {coordinate = {300.0, -35.0, 34.0, 0.0}, tool = 0, user = 0}
+MovJ(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {300.0, -35.0, 14.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P1 = {coordinate = {300.0, -75.0, 14.0, 0.0}, tool = 0, user = 0}
+	local P2 = {coordinate = {280.0, -55.0, 14.0, 0.0}, tool = 0, user = 0}
+Arc(P1, P2, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P1 = {coordinate = {250.0, -85.0, 14.0, 0.0}, tool = 0, user = 0}
+	local P2 = {coordinate = {250.0, -25.0, 14.0, 0.0}, tool = 0, user = 0}
+Arc(P1, P2, Option)
+	local Option = {CP = 1, SpeedL = 50, AccL = 20}
+	local P = {coordinate = {250.0, -25.0, 34.0, 0.0}, tool = 0, user = 0}
+MovL(P, Option)
+	local Option = {CP = 1, SpeedJ = 50, AccJ = 20}
+	local P = {coordinate = {283.5959, 0.0, 233.93458, 0.0}, tool = 0, user = 0}
+MovJ(P, Option)

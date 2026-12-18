@@ -16,28 +16,28 @@
       <node xCoord="308.6851670715334" yCoord="51.76380915945379" zCoord="87.0" />
     </nodes>
     <elements>
-      <element type="BEAM" stiffnessDamping="1.0E-5" massDamping="10.0" node0="0" node1="1" materialID="1" sectionID="1">
+      <element type="BEAM" alphaValue="10.0" betaValue="1.0E-5" node0="0" node1="1" materialID="1" sectionID="1">
         <secondAxis x="6.123234E-17" y="-1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="1.0E-5" massDamping="10.0" node0="4" node1="3" materialID="1" sectionID="0">
+      <element type="BEAM" alphaValue="10.0" betaValue="1.0E-5" node0="4" node1="3" materialID="1" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="1.0E-5" massDamping="10.0" node0="3" node1="2" materialID="1" sectionID="0">
+      <element type="BEAM" alphaValue="10.0" betaValue="1.0E-5" node0="3" node1="2" materialID="1" sectionID="0">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="1.0E-5" massDamping="10.0" node0="4" node1="5" materialID="0" sectionID="4">
+      <element type="BEAM" alphaValue="10.0" betaValue="1.0E-5" node0="4" node1="5" materialID="0" sectionID="4">
         <secondAxis x="0.0" y="1.0" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="1.0E-5" massDamping="10.0" node0="7" node1="6" materialID="1" sectionID="2">
+      <element type="BEAM" alphaValue="10.0" betaValue="1.0E-5" node0="7" node1="6" materialID="1" sectionID="2">
         <secondAxis x="-0.258819" y="-0.9659258" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="1.0E-5" massDamping="10.0" node0="7" node1="8" materialID="1" sectionID="5">
+      <element type="BEAM" alphaValue="10.0" betaValue="1.0E-5" node0="7" node1="8" materialID="1" sectionID="5">
         <secondAxis x="-0.25881900959356313" y="0.9659258358036649" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="1.0E-5" massDamping="10.0" node0="10" node1="9" materialID="1" sectionID="6">
+      <element type="BEAM" alphaValue="10.0" betaValue="1.0E-5" node0="10" node1="9" materialID="1" sectionID="6">
         <secondAxis x="0.25881904510252074" y="0.9659258262890683" z="0.0" />
       </element>
-      <element type="BEAM" stiffnessDamping="1.0E-5" massDamping="10.0" node0="10" node1="11" materialID="1" sectionID="3">
+      <element type="BEAM" alphaValue="10.0" betaValue="1.0E-5" node0="10" node1="11" materialID="1" sectionID="3">
         <secondAxis x="0.258819" y="-0.9659258" z="0.0" />
       </element>
     </elements>
@@ -163904,7 +163904,7 @@
         <disp x="-300.0" y="-300.0" z="0.0" />
         <isRotation x="false" y="false" z="false" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="0.6" factor="0.0" />
           <row time="0.7" factor="1.0" />
@@ -163922,7 +163922,7 @@
         <disp x="0.0" y="0.0" z="200.0" />
         <isRotation x="true" y="true" z="true" />
         <rotation x="0.0" y="0.0" z="0.0" />
-        <timeTable>
+        <timeTable type="TABLE" omega="0.0" phaseShift="0.0" start="0.0" end="0.0">
           <row time="0.0" factor="0.0" />
           <row time="0.1" factor="1.0" />
           <row time="1.2" factor="1.0" />
@@ -164009,7 +164009,7 @@
       <step name="Step 3" type="EXPLICIT_DYNAMIC" duration="0.1" nIncrements="20" maxIterations="100" gravity="Z_DIR" gValue="-9810.0" />
       <step name="Step 4" type="EXPLICIT_DYNAMIC" duration="0.5" nIncrements="100" maxIterations="100" gravity="Z_DIR" gValue="-9810.0" />
     </steps>
-  <settings newPartType="BEAM" module="10.0" pressureAngle="20.0" constraintType="LAGRANGE_MULTIPLIERS" penaltyFactor="1000.0" isReorderNodes="true" isLargeDisplacement="true" isWriteMatrixView="false" unitSystem="t_mm_s_N" meshSize="100.0" meshCount="20" isShowAxes="true" isShowGrid="false" isShowScale="true" isShowOrientations="false" isShowNodes="false" isShowEdges="true" isShowSections="true" isShowSupports="false" isShowLoads="false" />
+    <settings newPartType="BEAM" module="10.0" pressureAngle="20.0" constraintType="LAGRANGE_MULTIPLIERS" penaltyFactor="1000.0" isReorderNodes="true" isLargeDisplacement="true" isWriteMatrixView="false" unitSystem="t_mm_s_N" meshSize="100.0" meshCount="20" isShowAxes="true" isShowGrid="false" isShowScale="true" isShowOrientations="false" isShowNodes="false" isShowEdges="true" isShowSections="true" isShowSupports="false" isShowLoads="false" />
   </model>
 </root>
 
