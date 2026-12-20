@@ -109,17 +109,35 @@ public class Increment {
 		return K_elem;
 	}
 	
-	public Matrix assembleForceParallel(int nDofs, Matrix u_global) {
+	public Matrix assembleForceParallel(int nDofs, Matrix u_global, Matrix v_half_global) {
 		ArrayList<Node> nodes = solution.getRefModel().getNodes();
 		ArrayList<Element> elements = solution.getRefModel().getElements();
 		
 		Matrix[] f_elem = new Matrix[elements.size()];
 		IntStream.range(0, elements.size()).parallel().forEach(e -> {
+			Element element = elements.get(e);
 			if (solution.getRefModel().settings.isLargeDisplacement) {
-				f_elem[e] = elements.get(e).getElementForceNL(nodes, u_global, false);
+				f_elem[e] = element.getElementForceNL(nodes, u_global, false);
 			}
 			else {
-				f_elem[e] = elements.get(e).getElementForce(nodes, u_global, false);
+				f_elem[e] = element.getElementForce(nodes, u_global, false);
+			}
+			if (v_half_global != null && (element.getAlphaValue() > 0 || element.getBetaValue() > 0)) {
+				Matrix v_half = element.globalToLocalVector(v_half_global);
+				if (element.getAlphaValue() > 0) {
+					Matrix M_elem = element.M_elem;
+					f_elem[e].plusEquals(M_elem.times(v_half).times(element.getAlphaValue()));
+				}
+				if (element.getBetaValue() > 0) {
+					Matrix K_elem = null;
+					if (solution.getRefModel().settings.isLargeDisplacement) {
+						K_elem = element.getElementStiffnessNL(nodes, u_global);
+					}
+					else {
+						K_elem = element.getElementStiffness(nodes);
+					}
+					f_elem[e].plusEquals(K_elem.times(v_half).times(element.getBetaValue()));
+				}
 			}
 	    });
 		Matrix result = new Matrix(nDofs, 1);
@@ -128,37 +146,6 @@ public class Increment {
 		}
 		
 		return result;
-	}
-	
-	public Matrix addDampingForce(int nDofs, Matrix f_int, Matrix u_global, Matrix v_half, ArrayList<Element> dAlphaElems, ArrayList<Element> dBetaElems) {
-		ArrayList<Node> nodes = solution.getRefModel().getNodes();
-		
-		Matrix[] f_alpha = new Matrix[dAlphaElems.size()];
-		IntStream.range(0, dAlphaElems.size()).parallel().forEach(e -> {
-			Element element = dAlphaElems.get(e);
-			Matrix M_elem = element.M_elem;
-			f_alpha[e] = M_elem.times(element.globalToLocalVector(v_half)).times(element.getAlphaValue());
-	    });
-		Matrix[] f_beta = new Matrix[dBetaElems.size()];
-		IntStream.range(0, dBetaElems.size()).parallel().forEach(e -> {
-			Element element = dBetaElems.get(e);
-			Matrix K_elem = null;
-			if (solution.getRefModel().settings.isLargeDisplacement) {
-				K_elem = element.getElementStiffnessNL(nodes, u_global);
-			}
-			else {
-				K_elem = element.getElementStiffness(nodes);
-			}
-			f_beta[e] = K_elem.times(element.globalToLocalVector(v_half)).times(element.getBetaValue());
-	    });
-		for (int e = 0; e < dAlphaElems.size(); e++) {
-			f_int = dAlphaElems.get(e).addLocalToGlobalMatrix(f_alpha[e], f_int);
-		}
-		for (int e = 0; e < dBetaElems.size(); e++) {
-			f_int = dBetaElems.get(e).addLocalToGlobalMatrix(f_beta[e], f_int);
-		}
-		
-		return f_int;
 	}
 	
 	public Matrix getFrictionForce(int nDofs, Contact[] contacts, Matrix C_global, Matrix v_global, Matrix M_global, double timeStep) {

@@ -399,7 +399,7 @@ public class Solution {
 				u_global0 = new Matrix(nDofs, 1);
 			}
 			Matrix C_reaction_global = new Matrix(nDofs, 1);
-			Matrix f_int = increments[i].assembleForceParallel(nDofs, u_global);
+			Matrix f_int = increments[i].assembleForceParallel(nDofs, u_global, null);
 			
 			for (int iter = 0; iter < maxIterations; iter++) {
 				
@@ -434,7 +434,7 @@ public class Solution {
 			
 				Matrix delta_u_global = constraintMethod.getFullSolution(delta_u_constr, G);
 				u_global = increments[i].updateSolution(u_global, delta_u_global);
-				f_int = increments[i].assembleForceParallel(nDofs, u_global);
+				f_int = increments[i].assembleForceParallel(nDofs, u_global, null);
 				delta_f_constr = constraintMethod.getConstrainedRHS(f_ext.minus(f_int), C_reaction_global.plus(C_coupling_global), G, g);
 				if (Model.twoDimensional) {
 					delta_f_constr = getVector2d(delta_f_constr, false);
@@ -529,16 +529,6 @@ public class Solution {
 		Matrix M_global = new Increment(this, 0.0, stepNr).assembleMassSequential(nDofs);
 		Matrix f_gravity = new Increment(this, 0.0, stepNr).getGravityForce(nDofs, step, M_global);
 		Matrix G_support = new Increment(this, 0.0, stepNr).getSupportPartOfGMatrix(nDofs);
-		ArrayList<Element> dAlphaElems = new ArrayList<Element>();
-		ArrayList<Element> dBetaElems = new ArrayList<Element>();
-		for (int elem = 0; elem < refModel.getElements().size(); elem++) {
-			if (refModel.getElements().get(elem).getAlphaValue() > 0) {
-				dAlphaElems.add(refModel.getElements().get(elem));
-			}
-			if (refModel.getElements().get(elem).getBetaValue() > 0) {
-				dBetaElems.add(refModel.getElements().get(elem));
-			}
-		}
 		
 		for (int i = 0; i < nInc+1; i++) {
 			
@@ -562,8 +552,7 @@ public class Solution {
 			Matrix g_load = increment.getLoadPartOfgMatrix(nDofs, u_global_with_delta);
 			Matrix g = increment.getAssembledgMatrix(G, g_connect, g_contact, g_load).times(1.0/(timeStep*timeStep));
 			Matrix M_constr = constraintMethod.getConstrainedMatrix(M_global, G);
-			Matrix f_int = increment.assembleForceParallel(nDofs, u_global);
-			f_int = increment.addDampingForce(nDofs, f_int, u_global, u_global.minus(u_global_old).times(1.0/timeStep), dAlphaElems, dBetaElems);
+			Matrix f_int = increment.assembleForceParallel(nDofs, u_global, u_global.minus(u_global_old).times(1.0/timeStep));
 			Matrix delta_f_constr = constraintMethod.getConstrainedRHS(f_ext.minus(f_int), new Matrix(nDofs, 1), G, g);
 			
 			Matrix a_constr = null;
