@@ -529,14 +529,14 @@ public class Solution {
 		Matrix M_global = new Increment(this, 0.0, stepNr).assembleMassSequential(nDofs);
 		Matrix f_gravity = new Increment(this, 0.0, stepNr).getGravityForce(nDofs, step, M_global);
 		Matrix G_support = new Increment(this, 0.0, stepNr).getSupportPartOfGMatrix(nDofs);
-		ArrayList<Element> dMassElems = new ArrayList<Element>();
-		ArrayList<Element> dStiffElems = new ArrayList<Element>();
+		ArrayList<Element> dAlphaElems = new ArrayList<Element>();
+		ArrayList<Element> dBetaElems = new ArrayList<Element>();
 		for (int elem = 0; elem < refModel.getElements().size(); elem++) {
 			if (refModel.getElements().get(elem).getAlphaValue() > 0) {
-				dMassElems.add(refModel.getElements().get(elem));
+				dAlphaElems.add(refModel.getElements().get(elem));
 			}
 			if (refModel.getElements().get(elem).getBetaValue() > 0) {
-				dStiffElems.add(refModel.getElements().get(elem));
+				dBetaElems.add(refModel.getElements().get(elem));
 			}
 		}
 		
@@ -563,7 +563,7 @@ public class Solution {
 			Matrix g = increment.getAssembledgMatrix(G, g_connect, g_contact, g_load).times(1.0/(timeStep*timeStep));
 			Matrix M_constr = constraintMethod.getConstrainedMatrix(M_global, G);
 			Matrix f_int = increment.assembleForceParallel(nDofs, u_global);
-			f_int = increment.addDampingForce(nDofs, f_int, u_global, u_global.minus(u_global_old).times(1.0/timeStep), dMassElems, dStiffElems);
+			f_int = increment.addDampingForce(nDofs, f_int, u_global, u_global.minus(u_global_old).times(1.0/timeStep), dAlphaElems, dBetaElems);
 			Matrix delta_f_constr = constraintMethod.getConstrainedRHS(f_ext.minus(f_int), new Matrix(nDofs, 1), G, g);
 			
 			Matrix a_constr = null;

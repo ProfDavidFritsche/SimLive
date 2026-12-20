@@ -130,18 +130,18 @@ public class Increment {
 		return result;
 	}
 	
-	public Matrix addDampingForce(int nDofs, Matrix f_int, Matrix u_global, Matrix v_half, ArrayList<Element> dMassElems, ArrayList<Element> dStiffElems) {
+	public Matrix addDampingForce(int nDofs, Matrix f_int, Matrix u_global, Matrix v_half, ArrayList<Element> dAlphaElems, ArrayList<Element> dBetaElems) {
 		ArrayList<Node> nodes = solution.getRefModel().getNodes();
 		
-		Matrix[] f_mass = new Matrix[dMassElems.size()];
-		IntStream.range(0, dMassElems.size()).parallel().forEach(e -> {
-			Element element = dMassElems.get(e);
+		Matrix[] f_alpha = new Matrix[dAlphaElems.size()];
+		IntStream.range(0, dAlphaElems.size()).parallel().forEach(e -> {
+			Element element = dAlphaElems.get(e);
 			Matrix M_elem = element.M_elem;
-			f_mass[e] = M_elem.times(element.globalToLocalVector(v_half)).times(element.getAlphaValue());
+			f_alpha[e] = M_elem.times(element.globalToLocalVector(v_half)).times(element.getAlphaValue());
 	    });
-		Matrix[] f_stiff = new Matrix[dStiffElems.size()];
-		IntStream.range(0, dStiffElems.size()).parallel().forEach(e -> {
-			Element element = dStiffElems.get(e);
+		Matrix[] f_beta = new Matrix[dBetaElems.size()];
+		IntStream.range(0, dBetaElems.size()).parallel().forEach(e -> {
+			Element element = dBetaElems.get(e);
 			Matrix K_elem = null;
 			if (solution.getRefModel().settings.isLargeDisplacement) {
 				K_elem = element.getElementStiffnessNL(nodes, u_global);
@@ -149,13 +149,13 @@ public class Increment {
 			else {
 				K_elem = element.getElementStiffness(nodes);
 			}
-			f_stiff[e] = K_elem.times(element.globalToLocalVector(v_half)).times(element.getBetaValue());
+			f_beta[e] = K_elem.times(element.globalToLocalVector(v_half)).times(element.getBetaValue());
 	    });
-		for (int e = 0; e < dMassElems.size(); e++) {
-			f_int = dMassElems.get(e).addLocalToGlobalMatrix(f_mass[e], f_int);
+		for (int e = 0; e < dAlphaElems.size(); e++) {
+			f_int = dAlphaElems.get(e).addLocalToGlobalMatrix(f_alpha[e], f_int);
 		}
-		for (int e = 0; e < dStiffElems.size(); e++) {
-			f_int = dStiffElems.get(e).addLocalToGlobalMatrix(f_stiff[e], f_int);
+		for (int e = 0; e < dBetaElems.size(); e++) {
+			f_int = dBetaElems.get(e).addLocalToGlobalMatrix(f_beta[e], f_int);
 		}
 		
 		return f_int;
