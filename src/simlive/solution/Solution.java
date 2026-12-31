@@ -589,6 +589,20 @@ public class Solution {
 			Matrix u_global_new = a_global.times(timeStep*timeStep).plus(u_global.times(2.0)).minus(u_global_old);
 			v_global = u_global_new.minus(u_global_old).times(1.0/(2.0*timeStep));
 			
+			// 2*PI-Rescaling
+			if (refModel.settings.isLargeDisplacement) {
+			    for (int n = 0; n < refModel.getNodes().size(); n++) if (refModel.getNodes().get(n).isRotationalDOF()) {			        
+		            int dof = dofOfNodeID[n];
+		            Matrix Psi_new = u_global_new.getMatrix(dof+3, dof+5, 0, 0);
+		            double psi = Psi_new.normF();
+		            if (psi > Math.PI) {
+		                Matrix shift = Psi_new.times(-2.0*Math.PI/psi);
+		                u_global_new.setMatrix(dof+3, 0, Psi_new.plus(shift));
+		                u_global.setMatrix(dof+3, 0, u_global.getMatrix(dof+3, dof+5, 0, 0).plus(shift));
+		            }
+			    }
+			}
+			
 			Matrix G_onlyCoupling = increment.getAssembledGMatrix(nDofs, G_support.getEmptyCopy(), G_connect, G_contact, G_load.getEmptyCopy());
 			C_coupling_global = constraintMethod.getConstraintForce(new Matrix(nDofs, 1), a_constr, G_onlyCoupling, g);
 			
